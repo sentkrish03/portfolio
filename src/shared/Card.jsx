@@ -1,5 +1,14 @@
 export const fmt = (d) => new Date(d + 'T00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
 export const catHref = (c) => (c === 'Tools' ? '/tools/' : c === 'Reading' ? '/reading/' : '/insights/?type=' + encodeURIComponent(c));
+export const tagHref = (t) => '/insights/?tag=' + encodeURIComponent(t);
+export const hashtag = (t) => '#' + t.replace(/\s+/g, '');
+export function Hashtags({ tags }) {
+  return (
+    <ul className="chips hashtags" aria-label="Hashtags">
+      {tags.map((t) => <li key={t}><a href={tagHref(t)}>{hashtag(t)}</a></li>)}
+    </ul>
+  );
+}
 export const cta = (p) => (p.kind === 'tool' ? 'Open tool' : p.external ? 'Read at source' : p.category === 'News' ? 'View news' : p.category === 'Articles' ? 'Read article' : 'Read more');
 
 // A steady colour for each category: fixed for the built-in ones, derived from the name for new ones.
@@ -28,7 +37,7 @@ export function Card({ p, featured }) {
         </h2>
         <p className="summary">{p.summary}</p>
         <p className="cardcta" aria-hidden="true">{cta(p)} <span>→</span></p>
-        <ul className="chips">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+        {p.tags.length > 0 && <Hashtags tags={p.tags} />}
       </div>
     </article>
   );
