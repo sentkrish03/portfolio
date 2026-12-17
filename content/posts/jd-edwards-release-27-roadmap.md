@@ -1,9 +1,11 @@
 ---
 title: "JD Edwards Release 27: what the roadmap means for architects"
 date: 2026-12-17
-category: "News"
+category: Articles
 summary: "Oracle's November 2026 roadmap and the platform changes reported for Release 27, read as an architect: what is changing, what is only planned, and what to check in your landscape now."
-tags: ["JDE","Release 27","Roadmap","Architecture"]
+image: "/images/posts/jde-release-27-roadmap.svg"
+tags: ["JDE", "Release 27", "Roadmap", "Architecture"]
+draft: false
 ---
 
 Release 27 of EnterpriseOne (9.2.27.x) is the first release where the platform story changes as much as the feature story. I read Oracle's JD Edwards roadmap (November 2026) next to a partner write-up of the platform changes, and this is my summary for anyone who owns an E1 landscape.
@@ -71,6 +73,5 @@ If you take one action this week, make it an inventory: servers, bit-ness, Tools
 # Sources
 
 - Oracle, [JD Edwards Roadmap: Modernization without disruption (November 2026, PDF)](https://docs.oracle.com/cd/E84502_01/learnjde/asset/pdf/jde-roadmap.pdf)
-- Forza, [Oracle JD Edwards Roadmap: What Does Release 27 Mean for Your Environment?](https://forza-erpplus.com/en/insights/news/jd-edwards-release-27-roadmap/), a partner summary of an Oracle Tech Task Force session
 
 This post is my own summary and opinion. Product plans and dates belong to Oracle and may change, so confirm them against Oracle's official announcements.
