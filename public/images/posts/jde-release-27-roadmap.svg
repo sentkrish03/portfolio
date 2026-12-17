@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A winding roadmap with milestones, titled JD Edwards Release 27">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#062f2c"/><stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#5eead4" stroke-opacity=".07" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <circle cx="1330" cy="170" r="260" fill="#2dd4bf" fill-opacity=".08"/>
+  <circle cx="260" cy="760" r="300" fill="#fbbf24" fill-opacity=".05"/>
+
+  <!-- road -->
+  <path d="M150 640 C 420 640, 420 420, 700 450 S 1000 640, 1200 470 S 1400 300, 1470 300"
+        fill="none" stroke="#0b1220" stroke-width="46" stroke-linecap="round"/>
+  <path d="M150 640 C 420 640, 420 420, 700 450 S 1000 640, 1200 470 S 1400 300, 1470 300"
+        fill="none" stroke="url(#road)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/>
+
+  <!-- milestones -->
+  <g>
+    <circle cx="150" cy="640" r="26" fill="#0b1220" stroke="#2dd4bf" stroke-width="6"/>
+    <circle cx="150" cy="640" r="9" fill="#2dd4bf"/>
+    <circle cx="700" cy="450" r="26" fill="#0b1220" stroke="#5eead4" stroke-width="6"/>
+    <circle cx="700" cy="450" r="9" fill="#5eead4"/>
+    <circle cx="1200" cy="470" r="26" fill="#0b1220" stroke="#fcd34d" stroke-width="6"/>
+    <circle cx="1200" cy="470" r="9" fill="#fcd34d"/>
+    <!-- flag at the destination -->
+    <path d="M1470 300V210" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1470 214h86l-24 30 24 30h-86z" fill="#fbbf24"/>
+    <circle cx="1470" cy="300" r="14" fill="#fbbf24"/>
+  </g>
+
+  <!-- text -->
+  <g font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+    <text x="120" y="190" font-size="34" font-weight="700" letter-spacing="8" fill="#5eead4">ARCHITECT'S GUIDE</text>
+    <text x="120" y="290" font-size="108" font-weight="800" letter-spacing="-3" fill="#f8fafc">JD Edwards</text>
+    <text x="120" y="400" font-size="108" font-weight="800" letter-spacing="-3" fill="#fbbf24">Release 27</text>
+    <text x="120" y="800" font-size="40" font-weight="600" fill="#cbd5e1">What the roadmap means for architects</text>
+  </g>
+</svg>
