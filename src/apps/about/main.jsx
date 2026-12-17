@@ -1,31 +1,30 @@
-import { useEffect, useRef } from 'react';
 import { mount } from '../../shared/mount.jsx';
+import Breadcrumbs from '../../shared/Breadcrumbs.jsx';
+import SectionNav from '../../shared/SectionNav.jsx';
 import Layout from '../../shared/Layout.jsx';
 import html from './about.html?raw';
 
-function About() {
-  const box = useRef(null);
-  useEffect(() => {
-    const form = box.current.querySelector('#contact-form');
-    const statusEl = box.current.querySelector('#form-status');
-    const onSubmit = async (e) => {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      const btn = form.querySelector('button');
-      btn.disabled = true; statusEl.className = 'status'; statusEl.textContent = 'Sending…';
-      try {
-        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
-        const data = await res.json();
-        if (res.ok && data.success) { form.reset(); statusEl.className = 'status ok'; statusEl.textContent = "Thanks! Your message was sent. I'll reply soon."; }
-        else throw new Error(data.message || 'Failed');
-      } catch (err) { statusEl.className = 'status err'; statusEl.textContent = 'Sorry, something went wrong. Please try again in a moment.'; }
-      btn.disabled = false;
-    };
-    form.addEventListener('submit', onSubmit);
-    if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
-    return () => form.removeEventListener('submit', onSubmit);
-  }, []);
-  return <Layout current="about"><div ref={box} dangerouslySetInnerHTML={{ __html: html }} /></Layout>;
-}
+const SECTIONS = [['about', 'About'], ['skills', 'Skills'], ['experience', 'Experience'], ['education', 'Education'], ['certifications', 'Certifications']];
 
-mount(<About />);
+mount(
+  <Layout current="about">
+      <div className="wrap"><Breadcrumbs trail={[['Home', '/'], ['About']]} /></div>
+    <div className="wrap page-head">
+      <div className="eyebrow">Solution Architect · Montréal, Canada</div>
+      <h1>About me</h1>
+      <p>Who I am, what I work with, where I've worked and what I've studied.</p>
+    </div>
+    <SectionNav sections={SECTIONS} />
+    <div dangerouslySetInnerHTML={{ __html: html }} />
+    <section className="home-section" aria-labelledby="h-about-cta">
+      <div className="wrap">
+        <div className="contact">
+          <div className="eyebrow">Contact</div>
+          <h2 id="h-about-cta">Let's talk.</h2>
+          <p>Have an ERP challenge, integration or architecture question? I'd be glad to hear about it.</p>
+          <a className="btn primary" href="/contact/">Send me a message</a>
+        </div>
+      </div>
+    </section>
+  </Layout>
+);

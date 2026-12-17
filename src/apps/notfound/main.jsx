@@ -7,7 +7,7 @@ mount(
       <div className="eyebrow">404</div>
       <h1>Page not found</h1>
       <p>That page does not exist or has moved.</p>
-      <p><a className="btn primary" href="/">Back to the blog</a></p>
+      <p><a className="btn primary" href="/">Back to home</a></p>
     </div>
   </Layout>
 );

@@ -3,9 +3,9 @@ import './site.css';
 
 const NAV = [
   ['home', 'Home', '/'],
-  ['tools', 'Tools', '/tools/'],
-  ['reading', 'Reading', '/reading/'],
   ['about', 'About', '/about/'],
+  ['tools', 'Tools', '/tools/'],
+  ['blog', 'Blog', '/blog/'],
 ];
 
 const SUN = <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>;
@@ -50,12 +50,12 @@ function Header({ current }) {
             {NAV.map(([key, label, href]) => (
               <li key={key}><a href={href} aria-current={current === key ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a></li>
             ))}
-            <li><a href="/about/#contact" onClick={() => setOpen(false)}>Contact</a></li>
+            <li className="only-mobile"><a href="/contact/" aria-current={current === 'contact' ? 'page' : undefined} onClick={() => setOpen(false)}>Contact</a></li>
           </ul>
         </nav>
         <div className="nav-actions">
           <ThemeToggle />
-          <a className="btn primary" href="/about/#contact">Get in touch</a>
+          <a className="btn primary" href="/contact/" aria-current={current === 'contact' ? 'page' : undefined}>Get in touch</a>
           <button className="menu-toggle" id="menu-toggle" type="button" ref={menuBtn} aria-expanded={open} aria-controls="site-menu"
             aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
             <svg className="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -73,7 +73,21 @@ export default function Layout({ current, children }) {
       <a className="skip" href="#main">Skip to main content</a>
       <Header current={current} />
       <main id="main" tabIndex={-1}>{children}</main>
-      <footer>© {new Date().getFullYear()} Senthilkumar Krishnan · Montréal, Canada</footer>
+      <footer className="site-footer">
+        <div className="wrap foot">
+          <div className="brand">
+            <a className="logo" href="/" aria-label="Senthil, home">Senthil<span>.</span></a>
+            <p>JD Edwards Solution Architect · Montréal, Canada</p>
+          </div>
+          <nav aria-label="Footer">
+            <ul>
+              {NAV.map(([key, label, href]) => <li key={key}><a href={href}>{label}</a></li>)}
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </nav>
+          <p className="copy">© {new Date().getFullYear()} Senthilkumar Krishnan. All rights reserved.</p>
+        </div>
+      </footer>
     </>
   );
 }

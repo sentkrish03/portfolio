@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Layout from '../../src/shared/Layout.jsx';
+import Breadcrumbs from '../../src/shared/Breadcrumbs.jsx';
 import { julianToDate, dateToJulian, parseCalendar, iso, long, pad } from './convert.js';
 import reference from './reference.html?raw';
 import './tool.css';
@@ -36,9 +37,9 @@ export default function App() {
 
   return (
     <Layout current="tools">
+      <div className="wrap"><Breadcrumbs trail={[['Home', '/'], ['Tools', '/tools/'], ['JDE Julian Date Converter']]} /></div>
       <div className="tool-page">
         <div className="tool-head">
-          <a className="back" href="/tools/">← Tools</a>
           <h1>JDE Julian Date Converter</h1>
           <p>Convert JD Edwards Julian dates (such as <strong>126351</strong>) to calendar dates and back. Everything runs in your browser; nothing is sent anywhere.</p>
         </div>

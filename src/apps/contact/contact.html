@@ -1,0 +1,14 @@
+<form id="contact-form" class="form" novalidate>
+          <input type="hidden" name="access_key" value="961ccad8-deea-4297-b35c-bc560cad9345">
+          <input type="hidden" name="subject" value="New message from sentkrish.com">
+          <input type="hidden" name="from_name" value="sentkrish.com contact form">
+          <div class="hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+          <div class="row">
+            <label>Your name <span class="req" aria-hidden="true">*</span><input type="text" name="name" required autocomplete="name"></label>
+            <label>Your email <span class="req" aria-hidden="true">*</span><input type="email" name="email" required autocomplete="email"></label>
+          </div>
+          <label>Message <span class="req" aria-hidden="true">*</span><textarea name="message" rows="5" required></textarea></label>
+          <p class="note" style="color:var(--muted);font-size:.85rem"><span class="req" aria-hidden="true">*</span> All fields are required.</p>
+          <button class="btn primary" type="submit">Send message</button>
+          <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        </form>

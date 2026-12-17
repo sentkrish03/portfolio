@@ -5,6 +5,7 @@ import { parsePost, serializePost } from '../../shared/frontmatter.js';
 import { renderMarkdown } from '../../shared/markdown.js';
 import { client, enc, friendly } from './github.js';
 import { seal, unseal } from './vault.js';
+import { normalizeLink } from './link.js';
 import './admin.css';
 
 const POSTS_DIR = 'content/posts';
@@ -148,11 +149,11 @@ function Editor({ cfg }) {
     if (!p.category) return 'Please add a category.';
     if (!p.summary) return 'Please add a short summary.';
     if (!p.link && !p.body) return 'Add a link, a full article, or both.';
-    if (p.link && !/^https?:\/\//i.test(p.link)) return 'The link must start with https://';
+    if (p.link && !/^https?:\/\//i.test(p.link)) return 'That does not look like a web address. Use a full link such as https://example.com/article, or leave the box empty.';
     return '';
   }
   async function publish() {
-    const p = { ...form, title: form.title.trim(), category: form.category.trim(), summary: form.summary.trim(), link: form.link.trim(), source: form.source.trim(), body: form.body.trim(), tags: form.tags.split(',').map((x) => x.trim()).filter(Boolean) };
+    const p = { ...form, title: form.title.trim(), category: form.category.trim(), summary: form.summary.trim(), link: normalizeLink(form.link), source: form.source.trim(), body: form.body.trim(), tags: form.tags.split(',').map((x) => x.trim()).filter(Boolean) };
     const bad = validate(p);
     if (bad) return setMsg({ text: bad, err: true });
     setBusy(true); setMsg({ text: 'Publishing…' });
@@ -192,7 +193,7 @@ function Editor({ cfg }) {
         <label>Short summary (shown on the card)<textarea value={form.summary} onChange={set('summary')} maxLength={260} /></label>
         <label>Tags (separated by commas)<input value={form.tags} onChange={set('tags')} placeholder="JDE, Integration" autoComplete="off" /></label>
         <div className="row">
-          <label>Link to another site (optional)<input type="url" value={form.link} onChange={set('link')} placeholder="https://example.com/article" autoComplete="off" /></label>
+          <label>Link to another site (optional)<input type="text" inputMode="url" value={form.link} onChange={set('link')} placeholder="https://example.com/article" autoComplete="off" /></label>
           <label>Source name (optional)<input value={form.source} onChange={set('source')} placeholder="example.com" autoComplete="off" /></label>
         </div>
         <label>Full article (optional, markdown)<textarea className="body" value={form.body} onChange={set('body')} placeholder="Write the article here. Use ## for headings, - for lists, **bold**, and [text](https://link)." /></label>
