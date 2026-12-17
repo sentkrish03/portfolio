@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JDE Julian Date Converter — Senthilkumar Krishnan</title>
+<meta name="description" content="Free online converter between JD Edwards Julian dates (CYYDDD) and calendar dates.">
+<link rel="stylesheet" href="site.css">
+<script src="theme.js"></script>
+<style>
+.tool-page{max-width:760px;margin:0 auto;padding:0 24px 72px}
+.tool-head{text-align:center;padding:64px 0 32px}
+.tool-head h1{font-size:clamp(2rem,5vw,3rem);margin:10px 0 14px}
+.tool-head p{color:var(--muted);max-width:56ch;margin:0 auto}
+.tool-head .back{font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--accent)}
+.stack{display:grid;gap:22px}
+.stack .card{display:grid;gap:14px;align-content:start}
+.stack .card h2{font-size:1.35rem;margin:0}
+.stack label{display:grid;gap:6px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.stack input{font:inherit;font-size:1rem;padding:12px 14px;border-radius:10px;border:1px solid var(--field);background:var(--bg);color:var(--ink);width:100%}
+.stack input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.stack .actions{display:flex;flex-wrap:wrap;gap:10px}
+.stack button.btn{cursor:pointer;font:inherit;font-weight:600}
+.out{min-height:3.2em;padding:12px 14px;border-radius:10px;background:var(--accent-soft);font-weight:600}
+.out small{display:block;font-weight:400;color:var(--muted)}
+.out.err{background:transparent;border:1px solid var(--danger);color:var(--danger)}
+.note{font-size:.85rem;color:var(--muted)}
+.stack code{background:var(--accent-soft);padding:2px 7px;border-radius:6px;font-size:.92em}
+.stack pre{margin:0;padding:14px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);overflow-x:auto}
+.stack pre code{background:none;padding:0;font-size:.9rem}
+.stack ol{padding-left:20px;color:var(--muted)}
+.stack ol li+li{margin-top:6px}
+.stack table{border-collapse:collapse;font-size:.92rem}
+.stack td,.stack th{padding:6px 18px 6px 0;text-align:left;border-bottom:1px solid var(--line)}
+.centered-tools{text-align:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Senthil, home">Senthil<span>.</span></a>
+    <nav id="site-menu" aria-label="Main">
+    <ul>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="tools.html" aria-current="page">Tools</a></li>
+      <li><a href="reading.html">Reading</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button"></button>
+      <a class="btn primary" href="index.html#contact">Get in touch</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="tool-page">
+    <div class="tool-head">
+      <a class="back" href="tools.html">← Tools</a>
+      <h1>JDE Julian Date Converter</h1>
+      <p>Convert JD Edwards Julian dates (such as <strong>126351</strong>) to calendar dates and back. Everything runs in your browser; nothing is sent anywhere.</p>
+    </div>
+
+    <div class="stack">
+
+      <section class="card" aria-labelledby="h-j2c">
+        <h2 id="h-j2c">Convert Julian date to calendar date</h2>
+        <label>Enter JDE Julian date
+          <input id="j2c-in" inputmode="numeric" maxlength="6" placeholder="CYYDDD, e.g. 126351" autocomplete="off" aria-describedby="j2c-hint j2c-out">
+        </label>
+        <div class="actions"><button class="btn primary" id="j2c-go" type="button">Convert to calendar</button></div>
+        <div class="out" id="j2c-out" role="status" aria-live="polite"></div>
+        <p class="note" id="j2c-hint">Output is shown as YYYY-MM-DD, with the full date underneath.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-c2j">
+        <h2 id="h-c2j">Convert calendar date to JDE Julian date</h2>
+        <label>Enter calendar date
+          <input id="c2j-in" placeholder="DD/MM/YYYY or YYYY-MM-DD" autocomplete="off" aria-describedby="c2j-out">
+        </label>
+        <div class="actions">
+          <button class="btn primary" id="c2j-go" type="button">Convert to JDE Julian</button>
+          <button class="btn ghost" id="c2j-today" type="button">Use today</button>
+        </div>
+        <div class="out" id="c2j-out" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-fmt">
+        <h2 id="h-fmt">How the format works</h2>
+        <p class="muted">A JD Edwards Julian date has the form <code>CYYDDD</code>: <strong>C</strong> is the number of centuries since 1900 (0 = 1900s, 1 = 2000s), <strong>YY</strong> is the two-digit year and <strong>DDD</strong> is the day of the year (001–365, or 366 in leap years).</p>
+        <table>
+          <caption class="sr-only">Julian date examples</caption>
+          <tr><th scope="col">Julian</th><th scope="col">Calendar date</th></tr>
+          <tr><td>099001</td><td>1 January 1999</td></tr>
+          <tr><td>100060</td><td>29 February 2000</td></tr>
+          <tr><td>126351</td><td>17 December 2026</td></tr>
+        </table>
+      </section>
+
+      <section class="card" aria-labelledby="h-x1">
+        <h2 id="h-x1">Julian date to calendar date in Excel</h2>
+        <p class="muted">Put a 6-digit JDE Julian date (for example <code>126001</code>) in <code>A5</code> and this formula in <code>B5</code>:</p>
+        <pre tabindex="0" role="region" aria-label="Code example"><code>=DATE(LEFT(A5,3),1,1)+(RIGHT(A5,3)-1)</code></pre>
+        <p class="note"><code>126001</code> returns 46023, which is 01/01/2026 once <code>B5</code> is formatted as a date. This works in Excel, which reads a year such as 126 as 1900 + 126. It needs all six digits, so a 1900s date such as <code>099001</code> must keep its leading zero (store the cell as text).</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-x2">
+        <h2 id="h-x2">Calendar date to Julian date in Excel</h2>
+        <p class="muted">Put a real Excel date (for example 01/01/2020) in <code>A2</code>. Either formula works in <code>B2</code>:</p>
+        <p class="note">Formula 1 (numeric result):</p>
+        <pre tabindex="0" role="region" aria-label="Code example"><code>=(YEAR(A2)-1900)*1000+A2-DATE(YEAR(A2),1,1)+1</code></pre>
+        <p class="note">Formula 2 (text result, pads the day to 3 digits; needs Excel 2013 or later):</p>
+        <pre tabindex="0" role="region" aria-label="Code example"><code>=CONCAT(YEAR(A2)-1900,RIGHT(CONCAT(&quot;000&quot;,DAYS(A2,DATE(YEAR(A2),1,1))+1),3))</code></pre>
+        <p class="note">Both give <code>120001</code> for 01/01/2020. For 1900s dates the result has 5 digits (for example <code>99001</code>); pad it to 6 with a leading zero if you need the full CYYDDD form.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-x3">
+        <h2 id="h-x3">YYYYMMDD to Julian date in Excel</h2>
+        <p class="muted">Put a date written as <code>YYYYMMDD</code> (for example <code>20200201</code>) in <code>A8</code> and this formula in <code>B8</code>:</p>
+        <pre tabindex="0" role="region" aria-label="Code example"><code>=CONCAT(YEAR(DATE(LEFT(A8,4),MID(A8,5,2),RIGHT(A8,2)))-1900,RIGHT(CONCAT(&quot;000&quot;,DAYS(DATE(LEFT(A8,4),MID(A8,5,2),RIGHT(A8,2)),DATE(YEAR(DATE(LEFT(A8,4),MID(A8,5,2),RIGHT(A8,2))),1,1))+1),3))</code></pre>
+        <p class="note"><code>20200201</code> returns <code>120032</code> (1 February 2020 is day 32).</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-sql">
+        <h2 id="h-sql">JDE dates in SQL</h2>
+        <p class="muted"><strong>DB2 / AS400:</strong> convert a Julian date column to a date (the example uses the F4311 columns <code>pdcndj</code> and <code>pdtrdj</code>, which hold dates in 1900000 + CYYDDD form):</p>
+        <pre tabindex="0" role="region" aria-label="Code example"><code>case pdcndj
+    when 0 then &#x27; &#x27;
+    else char(DATE(CHAR(1900000 + pdcndj))) end,
+case pdtrdj
+    when 0 then &#x27;0&#x27;
+    else char(DATE(CHAR(1900000 + pdtrdj))) end</code></pre>
+        <p class="muted"><strong>DB2 / AS400:</strong> today's date as a JDE Julian date, and today plus 60 days:</p>
+        <pre tabindex="0" role="region" aria-label="Code example"><code>select
+  concat(concat(&#x27;1&#x27;,substr(year(current_date),3,2)),lpad(dayofyear(current_date),3,0))
+from sysibm.sysdummy1;
+
+select
+  cast(concat(concat(&#x27;1&#x27;,substr(year(current_date + 60 days),3,2)),lpad(dayofyear(current_date + 60 days),3,0)) as int)
+from sysibm.sysdummy1;</code></pre>
+        <p class="note">The leading <code>1</code> is the century digit for 2000–2099.</p>
+        <p class="muted"><strong>SQL Server:</strong> convert a Julian date column (here <code>A1UPMJ</code>) to a datetime:</p>
+        <pre tabindex="0" role="region" aria-label="Code example"><code>CASE
+    WHEN A1UPMJ = 0 OR A1UPMT IS NULL THEN NULL
+    ELSE
+        CAST(DATEADD(DAY,(A1UPMJ % 1000) - 1, DATEFROMPARTS(1900 + (A1UPMJ / 1000), 1, 1)) AS DATETIME)
+END AS JDE_DateTime</code></pre>
+        <p class="muted"><strong>SQL Server:</strong> convert a JDE time column (here <code>abupmt</code>, stored as HHMMSS) to a time:</p>
+        <pre tabindex="0" role="region" aria-label="Code example"><code>cast(STR(FLOOR(abupmt / 10000), 2, 0) + &#x27;:&#x27; + RIGHT(STR(FLOOR(abupmt / 100), 6, 0), 2) + &#x27;:&#x27; + RIGHT(STR(abupmt), 2) as datetime)</code></pre>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer>© <span id="y"></span> Senthilkumar Krishnan · Montréal, Canada</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+
+const $ = id => document.getElementById(id);
+const pad = (n, w) => String(n).padStart(w, '0');
+const isLeap = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+const DAY = 864e5;
+
+// "126351" -> {y, m, d} or throws Error(message)
+function julianToDate(text) {
+  const s = text.trim();
+  if (!/^\d{5,6}$/.test(s)) throw new Error('Enter 6 digits in the form CYYDDD (for example 126351).');
+  const p = s.padStart(6, '0');
+  const year = 1900 + Number(p[0]) * 100 + Number(p.slice(1, 3));
+  const doy = Number(p.slice(3));
+  const max = isLeap(year) ? 366 : 365;
+  if (doy < 1 || doy > max) throw new Error(`Day ${pad(doy, 3)} is not valid for ${year} (1–${max}).`);
+  return new Date(Date.UTC(year, 0, doy));
+}
+
+// Date (UTC midnight) -> "CYYDDD" or throws
+function dateToJulian(dt) {
+  const y = dt.getUTCFullYear();
+  const c = Math.floor((y - 1900) / 100);
+  if (c < 0 || c > 9) throw new Error('Year must be between 1900 and 2899.');
+  const doy = Math.round((dt - Date.UTC(y, 0, 1)) / DAY) + 1;
+  return `${c}${pad(y % 100, 2)}${pad(doy, 3)}`;
+}
+
+// "2026-12-17" or "17/12/2026" -> Date (UTC midnight) or throws
+function parseCalendar(text) {
+  const s = text.trim();
+  let y, m, d, mt;
+  if ((mt = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) { y = +mt[1]; m = +mt[2]; d = +mt[3]; }
+  else if ((mt = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) { d = +mt[1]; m = +mt[2]; y = +mt[3]; }
+  else throw new Error('Use YYYY-MM-DD or DD/MM/YYYY.');
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) throw new Error('That date does not exist.');
+  return dt;
+}
+
+const iso = dt => `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1, 2)}-${pad(dt.getUTCDate(), 2)}`;
+const long = dt => dt.toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+function show(el, main, sub, isErr) {
+  el.className = 'out' + (isErr ? ' err' : '');
+  const input = el.id === 'j2c-out' ? $('j2c-in') : $('c2j-in');
+  if (isErr) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  el.textContent = main;
+  if (sub) { const s = document.createElement('small'); s.textContent = sub; el.appendChild(s); }
+}
+
+function j2c() {
+  try { const dt = julianToDate($('j2c-in').value); show($('j2c-out'), iso(dt), long(dt)); }
+  catch (e) { show($('j2c-out'), e.message, '', true); }
+}
+function c2j() {
+  const v = $('c2j-in').value;
+  if (!v) return show($('c2j-out'), 'Choose a date first.', '', true);
+  try { const dt = parseCalendar(v); show($('c2j-out'), dateToJulian(dt), long(dt)); }
+  catch (e) { show($('c2j-out'), e.message, '', true); }
+}
+
+$('j2c-go').onclick = j2c;
+$('j2c-in').addEventListener('keydown', e => { if (e.key === 'Enter') j2c(); });
+$('c2j-go').onclick = c2j;
+$('c2j-in').addEventListener('keydown', e => { if (e.key === 'Enter') c2j(); });
+$('c2j-today').onclick = () => {
+  const n = new Date();
+  $('c2j-in').value = `${pad(n.getDate(), 2)}/${pad(n.getMonth() + 1, 2)}/${n.getFullYear()}`;
+  c2j();
+};
+</script>
+</body>
+</html>

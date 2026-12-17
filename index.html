@@ -6,25 +6,34 @@
 <title>Senthilkumar Krishnan — Solution Architect · Oracle JD Edwards</title>
 <meta name="description" content="Solution Architect with 15+ years in Oracle JD Edwards EnterpriseOne, AS400 and ERP integration. Based in Montreal, Canada.">
 <link rel="stylesheet" href="site.css">
+<script src="theme.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top">Senthil<span>.</span></a>
+    <a class="logo" href="#main" aria-label="Senthil, home">Senthil<span>.</span></a>
+    <nav id="site-menu" aria-label="Main">
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#certifications">Certifications</a></li>
       <li><a href="tools.html">Tools</a></li>
       <li><a href="reading.html">Reading</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn primary" href="#contact">Get in touch</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button"></button>
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
   </div>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
   <div class="wrap hero">
     <div class="eyebrow">Solution Architect · Montreal, Canada</div>
     <h1>Making ERP <em>work</em> for the business.</h1>
@@ -36,7 +45,7 @@
     <div class="stats">
       <div class="stat"><b>15+</b><span>years in JD Edwards</span></div>
       <div class="stat"><b>4</b><span>global employers</span></div>
-      <div class="stat"><b>M.Sc.</b><span>Software Engineering</span></div>
+      <div class="stat"><b>Masters</b><span>Software Engineering</span></div>
       <div class="stat"><b>2</b><span>countries · India &amp; Canada</span></div>
     </div>
   </div>
@@ -144,6 +153,22 @@
     </div>
   </section>
 
+  <section id="certifications">
+    <div class="wrap">
+      <div class="eyebrow">Certifications</div>
+      <h2>Certifications &amp; Training.</h2>
+      <div class="cards certs">
+        <div class="card cert"><h3>PMP Exam Prep Course (35 PDUs)</h3><p class="muted">Udemy · TIA Training, Andrew Ramdayal · 2026</p><p class="verify"><a href="https://www.udemy.com/certificate/UC-09a0aec2-dd86-4cf3-a29e-54b349ae9fda/" target="_blank" rel="noopener">View certificate<span class="sr-only"> for PMP Exam Prep Course (35 PDUs) (opens in a new tab)</span> <span aria-hidden="true">→</span></a></p></div>
+        <div class="card cert"><h3>Google Project Management Professional Certificate</h3><p class="muted">Google · Coursera · 2026</p><p class="verify"><a href="https://www.coursera.org/account/accomplishments/professional-cert/TAO2MUERZRH0" target="_blank" rel="noopener">View certificate<span class="sr-only"> for Google Project Management Professional Certificate (opens in a new tab)</span> <span aria-hidden="true">→</span></a></p></div>
+        <div class="card cert"><h3>IBM IT Project Manager Professional Certificate</h3><p class="muted">IBM</p></div>
+        <div class="card cert"><h3>Microsoft Project Management</h3><p class="muted">Microsoft</p></div>
+        <div class="card cert"><h3>Pearson PMP certification</h3><p class="muted">Pearson</p></div>
+        <div class="card cert"><h3>Introduction to Generative AI Learning Path Specialization</h3><p class="muted">Google Cloud · Coursera · 2026</p><p class="verify"><a href="https://www.coursera.org/account/accomplishments/specialization/AKYGK0W2NA5B" target="_blank" rel="noopener">View certificate<span class="sr-only"> for Introduction to Generative AI Learning Path Specialization (opens in a new tab)</span> <span aria-hidden="true">→</span></a></p></div>
+        <div class="card cert"><h3>AI Fundamentals</h3><p class="muted">Google · Coursera · 2026</p><p class="verify"><a href="https://www.coursera.org/account/accomplishments/verify/LFODVZDHLGAG" target="_blank" rel="noopener">View certificate<span class="sr-only"> for AI Fundamentals (opens in a new tab)</span> <span aria-hidden="true">→</span></a></p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="wrap">
       <div class="contact">
@@ -154,12 +179,13 @@
           <input type="hidden" name="access_key" value="961ccad8-deea-4297-b35c-bc560cad9345">
           <input type="hidden" name="subject" value="New message from sentkrish.com">
           <input type="hidden" name="from_name" value="sentkrish.com contact form">
-          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
           <div class="row">
-            <label>Your name<input type="text" name="name" required autocomplete="name"></label>
-            <label>Your email<input type="email" name="email" required autocomplete="email"></label>
+            <label>Your name <span class="req" aria-hidden="true">*</span><input type="text" name="name" required autocomplete="name"></label>
+            <label>Your email <span class="req" aria-hidden="true">*</span><input type="email" name="email" required autocomplete="email"></label>
           </div>
-          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <label>Message <span class="req" aria-hidden="true">*</span><textarea name="message" rows="5" required></textarea></label>
+          <p class="note" style="color:var(--muted);font-size:.85rem"><span class="req" aria-hidden="true">*</span> All fields are required.</p>
           <button class="btn primary" type="submit">Send message</button>
           <p class="status" id="form-status" role="status" aria-live="polite"></p>
         </form>
