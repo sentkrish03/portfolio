@@ -94,7 +94,7 @@ function Header({ current }) {
   );
 }
 
-export default function Layout({ current, children }) {
+export default function Layout({ current, copy, children }) {
   return (
     <>
       <a className="skip" href="#main">Skip to main content</a>
@@ -112,7 +112,7 @@ export default function Layout({ current, children }) {
               <li><a href="/contact/">Contact</a></li>
             </ul>
           </nav>
-          <p className="copy">© {new Date().getFullYear()} Senthilkumar Krishnan. All rights reserved.</p>
+          <p className="copy">{copy || `© ${new Date().getFullYear()} Senthilkumar Krishnan. All rights reserved.`}</p>
         </div>
       </footer>
     </>

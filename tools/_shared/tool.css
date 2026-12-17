@@ -104,3 +104,32 @@
 .runs{margin:6px 0 0;padding-left:1.4em;display:grid;gap:4px;color:var(--ink);color:inherit}
 .stack details{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .stack summary{cursor:pointer;font-weight:600}
+.apiref{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.2fr);gap:clamp(14px,2vw,22px);align-items:start}
+
+.api-results a{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:var(--surface-2)}
+.api-results a:hover{border-color:var(--accent)}
+.api-results a[aria-current=true]{border-color:var(--accent);background:var(--accent-soft)}
+.api-results a span{font-size:.8rem;color:var(--muted)}
+.api-results a em{font-style:normal;font-size:.85rem;color:var(--muted)}
+.api-pane{min-width:0}
+.api-detail{display:grid;gap:10px}
+.api-detail h2{margin:0;overflow-wrap:anywhere}
+.api-detail h3{margin:14px 0 6px;font-size:1.05rem}
+.api-detail h2:focus{outline:none}
+.api-code{margin:0;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;overflow:auto;font:.88rem/1.5 ui-monospace,Consolas,monospace;white-space:pre}
+@media (max-width:900px){.apiref{grid-template-columns:1fr}.api-nav,.api-results{max-height:46vh}}
+.apiref>*,.api-detail>*{min-width:0}
+.api-detail .card-head{flex-wrap:wrap}
+.api-detail p{overflow-wrap:anywhere}
+.api-nav{max-height:70vh;overflow:auto;margin:8px 0}
+.api-tree,.api-tree ul{list-style:none;padding:0;margin:0}
+.api-tree ul{margin-left:14px;padding-left:10px;border-left:1px solid var(--line)}
+.api-tree summary{cursor:pointer;padding:7px 4px;font-weight:600;border-radius:8px;min-height:36px;display:flex;align-items:center;gap:8px}
+.api-tree summary:hover{background:var(--accent-soft)}
+.api-tree .count{font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.api-tree li>a{display:block;padding:7px 8px;border-radius:8px;text-decoration:none;overflow-wrap:anywhere;min-height:36px}
+.api-tree li>a:hover{background:var(--accent-soft)}
+.api-tree li>a[aria-current=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.api-results{list-style:none;padding:0;display:grid;gap:6px;max-height:70vh;overflow:auto;margin:10px 0}
+.api-list{min-width:0}
+.stack .api-tree details{border:0;padding:0;border-radius:0}

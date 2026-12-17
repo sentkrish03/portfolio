@@ -4,9 +4,9 @@ import Breadcrumbs from '../../src/shared/Breadcrumbs.jsx';
 import './tool.css';
 
 // Common frame for every tool: breadcrumb (Home > Tools > this tool), title and intro.
-export default function ToolPage({ title, intro, wide, children }) {
+export default function ToolPage({ title, intro, wide, copy, children }) {
   return (
-    <Layout current="tools">
+    <Layout current="tools" copy={copy}>
       <div className="wrap"><Breadcrumbs trail={[['Home', '/'], ['Tools', '/tools/'], [title]]} /></div>
       <div className={'tool-page' + (wide ? ' wide' : '')}>
         <div className="tool-head">
