@@ -1,6 +1,7 @@
 import { mount } from '../../shared/mount.jsx';
 import Breadcrumbs from '../../shared/Breadcrumbs.jsx';
 import Layout from '../../shared/Layout.jsx';
+import { Hashtags } from '../../shared/Card.jsx';
 import { renderMarkdown } from '../../shared/markdown.js';
 
 const el = document.getElementById('post-data');
@@ -19,7 +20,7 @@ function Post() {
         <Breadcrumbs trail={[['Home', '/'], post.category === 'Tools' ? ['Tools', '/tools/'] : ['Insights', '/insights/'], [post.title]]} />
         <p className="meta"><a className="cat" href={catHref(post.category)}>{post.category}</a> · <time dateTime={post.date}>{d}</time> · {mins} min read</p>
         <h1>{post.title}</h1>
-        <ul className="chips">{post.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+        {post.tags.length > 0 && <Hashtags tags={post.tags} />}
         {post.image && <figure className="cover"><img src={post.image} alt="" decoding="async" /></figure>}
         <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
       </article>

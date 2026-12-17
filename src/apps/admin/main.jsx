@@ -192,7 +192,7 @@ function Editor({ cfg }) {
     return '';
   }
   async function publish() {
-    const p = { ...form, title: form.title.trim(), category: form.category.trim(), summary: form.summary.trim(), link: normalizeLink(form.link), source: form.source.trim(), image: form.image.trim(), body: form.body.trim(), tags: form.tags.split(',').map((x) => x.trim()).filter(Boolean) };
+    const p = { ...form, title: form.title.trim(), category: form.category.trim(), summary: form.summary.trim(), link: normalizeLink(form.link), source: form.source.trim(), image: form.image.trim(), body: form.body.trim(), tags: [...new Set(form.tags.split(/[,\n]/).map((x) => x.trim().replace(/^#+\s*/, '')).filter(Boolean))] };
     const bad = validate(p);
     if (bad) return setMsg({ text: bad, err: true });
     setBusy(true); setMsg({ text: 'Publishing…' });
@@ -230,7 +230,7 @@ function Editor({ cfg }) {
         </div>
         <datalist id="cat-options"><option value="News" /><option value="Articles" /><option value="Resources" /><option value="Reading" /></datalist>
         <label>Short summary (shown on the card)<textarea value={form.summary} onChange={set('summary')} maxLength={260} /></label>
-        <label>Tags (separated by commas)<input value={form.tags} onChange={set('tags')} placeholder="JDE, Integration" autoComplete="off" /></label>
+        <label>Hashtags (separated by commas, # is optional)<input value={form.tags} onChange={set('tags')} placeholder="#JDE, #Integration, #Release27" autoComplete="off" /></label>
         <div className="row">
           <label>Link to another site (optional)<input type="text" inputMode="url" value={form.link} onChange={set('link')} placeholder="https://example.com/article" autoComplete="off" /></label>
           <label>Source name (optional)<input value={form.source} onChange={set('source')} placeholder="example.com" autoComplete="off" /></label>
