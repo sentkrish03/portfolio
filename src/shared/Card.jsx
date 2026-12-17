@@ -1,5 +1,6 @@
 export const fmt = (d) => new Date(d + 'T00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
-export const catHref = (c) => (c === 'Tools' ? '/tools/' : c === 'Reading' ? '/reading/' : '/blog/?cat=' + encodeURIComponent(c));
+export const catHref = (c) => (c === 'Tools' ? '/tools/' : c === 'Reading' ? '/reading/' : '/insights/?type=' + encodeURIComponent(c));
+export const cta = (p) => (p.kind === 'tool' ? 'Open tool' : p.external ? 'Read at source' : p.category === 'News' ? 'View news' : p.category === 'Articles' ? 'Read article' : 'Read more');
 
 // A steady colour for each category: fixed for the built-in ones, derived from the name for new ones.
 export function hue(cat) {
@@ -13,7 +14,9 @@ export function hue(cat) {
 export function Card({ p, featured }) {
   return (
     <article className={'post-card' + (featured ? ' featured' : '')}>
-      <div className="thumb" aria-hidden="true" style={{ '--h': hue(p.category) }}><span>{p.category}</span></div>
+      {p.image
+        ? <div className="thumb has-img" aria-hidden="true"><img src={p.image} alt="" loading="lazy" decoding="async" /></div>
+        : <div className="thumb" aria-hidden="true" style={{ '--h': hue(p.category) }}><span>{p.category}</span></div>}
       <div className="body">
         <p className="meta">
           <a className="cat" href={catHref(p.category)}>{p.category}</a> · <time dateTime={p.date}>{fmt(p.date)}</time>{p.source ? ' · ' + p.source : ''}
@@ -24,6 +27,7 @@ export function Card({ p, featured }) {
           </a>
         </h2>
         <p className="summary">{p.summary}</p>
+        <p className="cardcta" aria-hidden="true">{cta(p)} <span>→</span></p>
         <ul className="chips">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
       </div>
     </article>

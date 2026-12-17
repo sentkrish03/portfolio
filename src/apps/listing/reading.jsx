@@ -1,4 +1,4 @@
 import { mount } from '../../shared/mount.jsx';
-import Blog from '../../shared/Blog.jsx';
+import Insights from '../../shared/Insights.jsx';
 
-mount(<Blog current="blog" category="Reading" eyebrow="Blog · Reading" title="What I'm reading" intro="Articles and books on ERP, integration and architecture, with a line on what I took from each." />);
+mount(<Insights current="insights" category="Reading" eyebrow="Insights · Reading" title="What I'm reading" intro="Articles and books on ERP, integration and architecture, with a line on what I took from each." />);

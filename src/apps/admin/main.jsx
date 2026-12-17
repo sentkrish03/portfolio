@@ -12,7 +12,20 @@ const POSTS_DIR = 'content/posts';
 const VAULT_PATH = 'public/vault.json';
 const today = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
 const slugify = (t) => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'post';
-const EMPTY = { title: '', category: '', date: today(), summary: '', tags: '', link: '', source: '', body: '', draft: false };
+// Shrinks a photo in the browser (max 1600px wide, JPEG) so pages stay fast, then returns base64.
+async function shrink(file) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error('Please choose a JPG, PNG or WebP picture.');
+  const bmp = await createImageBitmap(file);
+  const w = Math.min(1600, bmp.width), h = Math.round(bmp.height * (w / bmp.width));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(bmp, 0, 0, w, h);
+  const blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.85));
+  const buf = new Uint8Array(await blob.arrayBuffer());
+  let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+const EMPTY = { title: '', category: '', date: today(), summary: '', tags: '', link: '', source: '', image: '', body: '', draft: false };
 
 function Msg({ m }) { return <div className={'msg' + (m && m.err ? ' err' : '')} role="status" aria-live="polite">{m ? m.text : ''}</div>; }
 
@@ -126,6 +139,32 @@ function Editor({ cfg }) {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState('');
   const titleRef = useRef(null);
+  const bodyRef = useRef(null);
+  const [imgBusy, setImgBusy] = useState(false);
+  const [imgMsg, setImgMsg] = useState(null);
+
+  async function addPicture(e, as) {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const label = as === 'body' ? (prompt('Describe this picture in a few words (used as the caption and for screen readers):', '') || '').trim() : '';
+    if (as === 'body' && !label) return setImgMsg({ text: 'A short description is needed so the picture is accessible. Try again.', err: true });
+    setImgBusy(true); setImgMsg({ text: 'Uploading picture…' });
+    try {
+      const b64 = await shrink(file);
+      const name = (form.title ? slugify(form.title).slice(0, 40) : 'post') + '-' + Date.now().toString(36) + '.jpg';
+      await gh.writeBase64('public/images/posts/' + name, b64, 'Add picture: ' + name);
+      const url = '/images/posts/' + name;
+      if (as === 'cover') setForm((f) => ({ ...f, image: url }));
+      else {
+        const md = '\n\n![' + label.replace(/[\[\]]/g, '') + '](' + url + ')\n\n';
+        const t = bodyRef.current; const at = t ? t.selectionStart : form.body.length;
+        setForm((f) => ({ ...f, body: f.body.slice(0, at) + md + f.body.slice(at) }));
+      }
+      setImgMsg({ text: 'Picture added. It will show on the site after you publish and GitHub rebuilds (1–2 minutes).' });
+    } catch (err) { setImgMsg({ text: err.status ? friendly(err) : err.message, err: true }); }
+    setImgBusy(false);
+  }
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
 
   async function refresh() {
@@ -135,7 +174,7 @@ function Editor({ cfg }) {
       const loaded = await Promise.all(files.map(async (x) => {
         const { text, sha } = await gh.read(x.path);
         const { data, body } = parsePost(text);
-        return { slug: x.name.replace(/\.md$/, ''), path: x.path, sha, title: data.title || x.name, category: data.category || 'Reading', date: String(data.date || '').slice(0, 10), summary: data.summary || '', tags: data.tags, link: data.link || '', source: data.source || '', draft: data.draft === true, body };
+        return { slug: x.name.replace(/\.md$/, ''), path: x.path, sha, title: data.title || x.name, category: data.category || 'Articles', date: String(data.date || '').slice(0, 10), summary: data.summary || '', tags: data.tags, link: data.link || '', source: data.source || '', image: data.image || '', draft: data.draft === true, body };
       }));
       loaded.sort((a, b) => b.date.localeCompare(a.date));
       setPosts(loaded); setListMsg(null);
@@ -153,7 +192,7 @@ function Editor({ cfg }) {
     return '';
   }
   async function publish() {
-    const p = { ...form, title: form.title.trim(), category: form.category.trim(), summary: form.summary.trim(), link: normalizeLink(form.link), source: form.source.trim(), body: form.body.trim(), tags: form.tags.split(',').map((x) => x.trim()).filter(Boolean) };
+    const p = { ...form, title: form.title.trim(), category: form.category.trim(), summary: form.summary.trim(), link: normalizeLink(form.link), source: form.source.trim(), image: form.image.trim(), body: form.body.trim(), tags: form.tags.split(',').map((x) => x.trim()).filter(Boolean) };
     const bad = validate(p);
     if (bad) return setMsg({ text: bad, err: true });
     setBusy(true); setMsg({ text: 'Publishing…' });
@@ -169,7 +208,7 @@ function Editor({ cfg }) {
   }
   function edit(p) {
     setEditing({ slug: p.slug, sha: p.sha });
-    setForm({ title: p.title, category: p.category, date: p.date, summary: p.summary, tags: p.tags.join(', '), link: p.link, source: p.source, body: p.body, draft: p.draft });
+    setForm({ title: p.title, category: p.category, date: p.date, summary: p.summary, tags: p.tags.join(', '), link: p.link, source: p.source, image: p.image, body: p.body, draft: p.draft });
     setMsg(null); setPreview('');
     titleRef.current && titleRef.current.scrollIntoView({ behavior: 'smooth' }); titleRef.current && titleRef.current.focus();
   }
@@ -186,17 +225,26 @@ function Editor({ cfg }) {
         <h2 id="h-editor">{editing ? 'Edit post' : 'New post'}</h2>
         <label>Title<input ref={titleRef} value={form.title} onChange={set('title')} maxLength={140} autoComplete="off" /></label>
         <div className="row">
-          <label>Category<input list="cat-options" value={form.category} onChange={set('category')} placeholder="Reading or your own" autoComplete="off" /></label>
+          <label>Category<input list="cat-options" value={form.category} onChange={set('category')} placeholder="News, Articles or Resources" autoComplete="off" /></label>
           <label>Date<input type="date" value={form.date} onChange={set('date')} /></label>
         </div>
-        <datalist id="cat-options"><option value="Reading" /></datalist>
+        <datalist id="cat-options"><option value="News" /><option value="Articles" /><option value="Resources" /><option value="Reading" /></datalist>
         <label>Short summary (shown on the card)<textarea value={form.summary} onChange={set('summary')} maxLength={260} /></label>
         <label>Tags (separated by commas)<input value={form.tags} onChange={set('tags')} placeholder="JDE, Integration" autoComplete="off" /></label>
         <div className="row">
           <label>Link to another site (optional)<input type="text" inputMode="url" value={form.link} onChange={set('link')} placeholder="https://example.com/article" autoComplete="off" /></label>
           <label>Source name (optional)<input value={form.source} onChange={set('source')} placeholder="example.com" autoComplete="off" /></label>
         </div>
-        <label>Full article (optional, markdown)<textarea className="body" value={form.body} onChange={set('body')} placeholder="Write the article here. Use ## for headings, - for lists, **bold**, and [text](https://link)." /></label>
+        <div className="row">
+          <label>Cover picture (shown on the card and top of the article)<input value={form.image} onChange={set('image')} placeholder="/images/posts/… or https://…" autoComplete="off" /></label>
+          <label>Upload a cover picture<input type="file" accept="image/jpeg,image/png,image/webp" disabled={imgBusy} onChange={(e) => addPicture(e, 'cover')} /></label>
+        </div>
+        <label>Full article (optional, markdown)<textarea ref={bodyRef} className="body" value={form.body} onChange={set('body')} placeholder="Write the article here. Use ## for headings, - for lists, **bold**, and [text](https://link)." /></label>
+        <div className="actions">
+          <label className="btn ghost filebtn">Add a picture to the article<input type="file" accept="image/jpeg,image/png,image/webp" disabled={imgBusy} onChange={(e) => addPicture(e, 'body')} /></label>
+          <span className="hint">Click in the article where the picture should go first.</span>
+        </div>
+        <Msg m={imgMsg} />
         <label className="check"><input type="checkbox" checked={form.draft} onChange={set('draft')} /> Save as a draft (hidden from the site)</label>
         <p className="hint">A post needs a link, a full article, or both. With an article and no link, the card opens the article on your site. Never paste secrets here.</p>
         <div className="actions">

@@ -58,7 +58,7 @@ mount(
     {posts.length > 0 && (
       <section className="home-section" aria-labelledby="h-posts">
         <div className="wrap">
-          <Head eyebrow="Blog" title="Latest posts." href="/blog/" link="All posts" />
+          <Head eyebrow="Insights" title="Latest insights." href="/insights/" link="All insights" />
           <div className="post-grid">{posts.map((p) => <Card key={p.id} p={p} />)}</div>
         </div>
       </section>

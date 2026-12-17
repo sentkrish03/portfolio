@@ -14,7 +14,7 @@ const input = {
   tools: path.join(root, 'tools/index.html'),
   reading: path.join(root, 'reading/index.html'),
   about: path.join(root, 'about/index.html'),
-  blog: path.join(root, 'blog/index.html'),
+  insights: path.join(root, 'insights/index.html'),
   contact: path.join(root, 'contact/index.html'),
   admin: path.join(root, 'admin/index.html'),
   post: path.join(root, 'post.html'),

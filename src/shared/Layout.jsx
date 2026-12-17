@@ -5,10 +5,16 @@ const NAV = [
   ['home', 'Home', '/'],
   ['about', 'About', '/about/'],
   ['tools', 'Tools', '/tools/'],
-  ['blog', 'Blog', '/blog/'],
+  ['insights', 'Insights', '/insights/', [
+    ['All insights', '/insights/'],
+    ['News', '/insights/?type=News'],
+    ['Articles', '/insights/?type=Articles'],
+    ['Resources', '/insights/?type=Resources'],
+  ]],
 ];
 
 const SUN = <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>;
+const CHEVRON = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>;
 const MOON = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>;
 
 function currentTheme() {
@@ -39,15 +45,36 @@ function ThemeToggle() {
 
 function Header({ current }) {
   const [open, setOpen] = useState(false);
+  const [sub, setSub] = useState(false);
   const menuBtn = useRef(null);
-  const onKey = (e) => { if (e.key === 'Escape' && open) { setOpen(false); menuBtn.current && menuBtn.current.focus(); } };
+  const subBtn = useRef(null);
+  const nav = useRef(null);
+  const onKey = (e) => {
+    if (e.key !== 'Escape') return;
+    if (sub) { setSub(false); subBtn.current && subBtn.current.focus(); }
+    else if (open) { setOpen(false); menuBtn.current && menuBtn.current.focus(); }
+  };
+  useEffect(() => {
+    const away = (e) => { if (nav.current && !nav.current.contains(e.target)) setSub(false); };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, []);
   return (
     <header className={'nav' + (open ? ' open' : '')} onKeyDown={onKey}>
       <div className="wrap">
         <a className="logo" href="/" aria-label="Senthil, home">Senthil<span>.</span></a>
-        <nav id="site-menu" aria-label="Main">
+        <nav id="site-menu" aria-label="Main" ref={nav}>
           <ul>
-            {NAV.map(([key, label, href]) => (
+            {NAV.map(([key, label, href, kids]) => kids ? (
+              <li key={key} className={'has-sub' + (sub ? ' sub-open' : '')}>
+                <a href={href} aria-current={current === key ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>
+                <button type="button" className="sub-toggle" ref={subBtn} aria-expanded={sub} aria-controls={'sub-' + key}
+                  aria-label={label + ' submenu'} onClick={() => setSub(!sub)}>{CHEVRON}</button>
+                <ul className="submenu" id={'sub-' + key}>
+                  {kids.map(([l, h]) => <li key={l}><a href={h} onClick={() => { setOpen(false); setSub(false); }}>{l}</a></li>)}
+                </ul>
+              </li>
+            ) : (
               <li key={key}><a href={href} aria-current={current === key ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a></li>
             ))}
             <li className="only-mobile"><a href="/contact/" aria-current={current === 'contact' ? 'page' : undefined} onClick={() => setOpen(false)}>Contact</a></li>

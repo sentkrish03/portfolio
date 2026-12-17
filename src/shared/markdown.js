@@ -1,6 +1,6 @@
 // Small, safe markdown renderer: raw HTML in the source is escaped, never run.
 // Supports # / ## / ### headings, paragraphs, - and 1. lists, > quotes, ``` code blocks,
-// --- rules, **bold**, *italic*, `code`, [text](link).
+// --- rules, ![alt](image) pictures, **bold**, *italic*, `code`, [text](link).
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -37,6 +37,12 @@ export function renderMarkdown(src) {
       continue;
     }
     if (!l.trim()) { flushAll(); continue; }
+    if ((m = l.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/)) && /^(https:\/\/|\/)/i.test(m[2])) {
+      flushAll();
+      const alt = esc(m[1]);
+      out.push('<figure><img src="' + esc(m[2]) + '" alt="' + alt + '" loading="lazy" decoding="async">' + (alt ? '<figcaption>' + alt + '</figcaption>' : '') + '</figure>');
+      continue;
+    }
     if ((m = l.match(/^(#{1,3})\s+(.*)$/))) { flushAll(); const lv = m[1].length + 1; out.push('<h' + lv + '>' + inline(m[2]) + '</h' + lv + '>'); continue; }
     if (/^(-{3,}|\*{3,})\s*$/.test(l)) { flushAll(); out.push('<hr>'); continue; }
     if ((m = l.match(/^\s*[-*]\s+(.*)$/))) { flushPara(); flushQuote(); if (!list || list.t !== 'ul') { flushList(); list = { t: 'ul', items: [] }; } list.items.push(m[1]); continue; }

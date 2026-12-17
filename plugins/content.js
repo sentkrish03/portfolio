@@ -1,6 +1,6 @@
-// Finds every blog post (content/posts/*.md) and every tool (tools/<name>/meta.json),
+// Finds every post (content/posts/*.md) and every tool (tools/<name>/meta.json),
 // exposes them as the virtual module "virtual:site-content", and writes one static
-// page per post at /blog/<slug>/ when building.
+// page per post at /insights/<slug>/ when building.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parsePost } from '../src/shared/frontmatter.js';
@@ -21,7 +21,7 @@ export function readPosts(root) {
     const { data, body } = parsePost(fs.readFileSync(path.join(dir, f), 'utf8'));
     return {
       slug, title: data.title || slug, date: isoDate(data.date), category: data.category || 'Reading',
-      summary: data.summary || '', tags: data.tags, link: data.link || '', source: data.source || '',
+      summary: data.summary || '', tags: data.tags, link: data.link || '', source: data.source || '', image: data.image || '',
       draft: data.draft === true, body,
     };
   }).filter((p) => !p.draft && (p.link || p.body));
@@ -40,11 +40,11 @@ export function toItems(posts, tools) {
   const items = [
     ...posts.map((p) => ({
       id: 'post-' + p.slug, kind: 'post', title: p.title, date: p.date, category: p.category, summary: p.summary,
-      tags: p.tags, source: p.source, href: p.link || '/blog/' + p.slug + '/', external: /^https?:/i.test(p.link),
+      tags: p.tags, source: p.source, image: p.image || '', href: p.link || '/insights/' + p.slug + '/', external: /^https?:/i.test(p.link),
     })),
     ...tools.map((t) => ({
       id: 'tool-' + t.slug, kind: 'tool', title: t.title, date: t.date, category: 'Tools', summary: t.summary,
-      tags: t.tags || [], source: '', href: '/tools/' + t.slug + '/', external: false,
+      tags: t.tags || [], source: '', image: '', href: '/tools/' + t.slug + '/', external: false,
     })),
   ];
   return items.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
@@ -53,7 +53,7 @@ export function toItems(posts, tools) {
 function escAttr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 
 export function renderPostPage(template, post) {
-  const data = JSON.stringify({ slug: post.slug, title: post.title, date: post.date, category: post.category, tags: post.tags, body: post.body, source: post.source })
+  const data = JSON.stringify({ slug: post.slug, title: post.title, date: post.date, category: post.category, tags: post.tags, body: post.body, source: post.source, image: post.image })
     .replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   const title = post.title.replace(/</g, '&lt;') + ' — Senthilkumar Krishnan';
   let html = template.replace(/<title>[\s\S]*?<\/title>/, '<title>' + title + '</title>');
@@ -75,7 +75,7 @@ export default function contentPlugin() {
     transformIndexHtml: { order: 'pre', handler: (html) => html.replace('</head>', THEME_SNIPPET + '\n</head>') },
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
-        const m = (req.url || '').split('?')[0].match(/^\/blog\/([^/]+)\/?$/);
+        const m = (req.url || '').split('?')[0].match(/^\/insights\/([^/]+)\/?$/);
         if (!m) return next();
         const post = readPosts(root).find((p) => p.slug === decodeURIComponent(m[1]));
         if (!post) return next();
@@ -88,7 +88,7 @@ export default function contentPlugin() {
       if (!fs.existsSync(path.join(root, outDir, 'post.html'))) return;
       const tpl = fs.readFileSync(path.join(root, outDir, 'post.html'), 'utf8');
       for (const p of readPosts(root).filter((x) => x.body)) {
-        const dir = path.join(root, outDir, 'blog', p.slug);
+        const dir = path.join(root, outDir, 'insights', p.slug);
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, 'index.html'), renderPostPage(tpl, p));
       }

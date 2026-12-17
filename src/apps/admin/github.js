@@ -49,6 +49,9 @@ export function client(cfg) {
       if (sha) body.sha = sha;
       return gh(file(path), { method: 'PUT', body: JSON.stringify(body) });
     },
+    writeBase64(path, b64, message) {
+      return gh(file(path), { method: 'PUT', body: JSON.stringify({ message, content: b64, branch: cfg.branch }) });
+    },
     remove(path, sha, message) {
       return gh(file(path), { method: 'DELETE', body: JSON.stringify({ message, sha, branch: cfg.branch }) });
     },

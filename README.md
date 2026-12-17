@@ -6,12 +6,12 @@ something is pushed to `master`.
 ## Everything is its own small app
 | What | Where | How to add one |
 | --- | --- | --- |
-| Blog post | `content/posts/<name>.md` | Use `/admin/`, or add the file (see `content/posts/README.md.txt`). |
+| Insight (news or article) | `content/posts/<name>.md` | Use `/admin/`, or add the file (see `content/posts/README.md.txt`). |
 | Tool | `tools/<name>/` (own `index.html`, `main.jsx`, `meta.json`) | Copy `tools/julian-converter/`, change `meta.json` and the code. It appears on the home page, Tools page and search automatically. |
 | Pages | `index.html`, `tools/`, `reading/`, `about/`, `admin/` | Each has its own entry in `src/apps/`. |
 
 Shared pieces (header, theme, layout, styles, markdown) are in `src/shared/`.
-`plugins/content.js` finds the posts and tools at build time and writes a static page for each post at `/blog/<name>/`.
+`plugins/content.js` finds the posts and tools at build time and writes a static page for each post at `/insights/<name>/`.
 
 ## About page
 The text of the About page is plain HTML in `src/apps/about/about.html`. Edit it directly.

@@ -1,5 +1,5 @@
 // Minimal frontmatter reader/writer for the post files in content/posts/*.md.
-// Supported keys: title, date, category, summary, tags, link, source, draft.
+// Supported keys: title, date, category, summary, tags, link, source, image, draft.
 function parseValue(raw) {
   const v = raw.trim();
   if (v === '') return '';
@@ -34,6 +34,7 @@ export function serializePost(p) {
   lines.push('category: ' + JSON.stringify(p.category));
   lines.push('summary: ' + JSON.stringify(p.summary));
   lines.push('tags: ' + JSON.stringify(p.tags || []));
+  if (p.image) lines.push('image: ' + JSON.stringify(p.image));
   if (p.link) lines.push('link: ' + JSON.stringify(p.link));
   if (p.source) lines.push('source: ' + JSON.stringify(p.source));
   if (p.draft) lines.push('draft: true');
