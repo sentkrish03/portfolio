@@ -1,0 +1,25 @@
+.tool-page{max-width:760px;margin:0 auto;padding:0 24px 72px}
+.tool-head{text-align:center;padding:64px 0 32px}
+.tool-head h1{font-size:clamp(2rem,5vw,3rem);margin:10px 0 14px}
+.tool-head p{color:var(--muted);max-width:56ch;margin:0 auto}
+.tool-head .back{font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--accent)}
+.stack{display:grid;gap:22px}
+.stack .card{display:grid;gap:14px;align-content:start}
+.stack .card h2{font-size:1.35rem;margin:0}
+.stack label{display:grid;gap:6px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.stack input{font:inherit;font-size:1rem;padding:12px 14px;border-radius:10px;border:1px solid var(--field);background:var(--bg);color:var(--ink);width:100%}
+.stack input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.stack .actions{display:flex;flex-wrap:wrap;gap:10px}
+.stack button.btn{cursor:pointer;font:inherit;font-weight:600}
+.out{min-height:3.2em;padding:12px 14px;border-radius:10px;background:var(--accent-soft);font-weight:600}
+.out small{display:block;font-weight:400;color:var(--muted)}
+.out.err{background:transparent;border:1px solid var(--danger);color:var(--danger)}
+.note{font-size:.85rem;color:var(--muted)}
+.stack code{background:var(--accent-soft);padding:2px 7px;border-radius:6px;font-size:.92em}
+.stack pre{margin:0;padding:14px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);overflow-x:auto}
+.stack pre code{background:none;padding:0;font-size:.9rem}
+.stack ol{padding-left:20px;color:var(--muted)}
+.stack ol li+li{margin-top:6px}
+.stack table{border-collapse:collapse;font-size:.92rem}
+.stack td,.stack th{padding:6px 18px 6px 0;text-align:left;border-bottom:1px solid var(--line)}
+.centered-tools{text-align:center}

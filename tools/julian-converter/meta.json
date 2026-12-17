@@ -1,0 +1,6 @@
+{
+  "title": "JDE Julian Date Converter",
+  "summary": "Convert JD Edwards Julian dates (CYYDDD) to calendar dates and back, with Excel and SQL formulas you can copy.",
+  "tags": ["JDE", "Dates", "Utility"],
+  "date": "2026-12-17"
+}

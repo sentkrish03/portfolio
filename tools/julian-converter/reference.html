@@ -1,0 +1,64 @@
+<section class="card" aria-labelledby="h-fmt">
+  <h2 id="h-fmt">How the format works</h2>
+  <p class="muted">A JD Edwards Julian date has the form <code>CYYDDD</code>: <strong>C</strong> is the number of centuries since 1900 (0 = 1900s, 1 = 2000s), <strong>YY</strong> is the two-digit year and <strong>DDD</strong> is the day of the year (001–365, or 366 in leap years).</p>
+  <table>
+    <caption class="sr-only">Julian date examples</caption>
+    <tr><th scope="col">Julian</th><th scope="col">Calendar date</th></tr>
+    <tr><td>099001</td><td>1 January 1999</td></tr>
+    <tr><td>100060</td><td>29 February 2000</td></tr>
+    <tr><td>126351</td><td>17 December 2026</td></tr>
+  </table>
+</section>
+
+<section class="card" aria-labelledby="h-x1">
+  <h2 id="h-x1">Julian date to calendar date in Excel</h2>
+  <p class="muted">Put a 6-digit JDE Julian date (for example <code>126001</code>) in <code>A5</code> and this formula in <code>B5</code>:</p>
+  <pre tabindex="0" role="region" aria-label="Code example"><code>=DATE(LEFT(A5,3),1,1)+(RIGHT(A5,3)-1)</code></pre>
+  <p class="note"><code>126001</code> returns 46023, which is 01/01/2026 once <code>B5</code> is formatted as a date. This works in Excel, which reads a year such as 126 as 1900 + 126. It needs all six digits, so a 1900s date such as <code>099001</code> must keep its leading zero (store the cell as text).</p>
+</section>
+
+<section class="card" aria-labelledby="h-x2">
+  <h2 id="h-x2">Calendar date to Julian date in Excel</h2>
+  <p class="muted">Put a real Excel date (for example 01/01/2020) in <code>A2</code>. Either formula works in <code>B2</code>:</p>
+  <p class="note">Formula 1 (numeric result):</p>
+  <pre tabindex="0" role="region" aria-label="Code example"><code>=(YEAR(A2)-1900)*1000+A2-DATE(YEAR(A2),1,1)+1</code></pre>
+  <p class="note">Formula 2 (text result, pads the day to 3 digits; needs Excel 2013 or later):</p>
+  <pre tabindex="0" role="region" aria-label="Code example"><code>=CONCAT(YEAR(A2)-1900,RIGHT(CONCAT(&quot;000&quot;,DAYS(A2,DATE(YEAR(A2),1,1))+1),3))</code></pre>
+  <p class="note">Both give <code>120001</code> for 01/01/2020. For 1900s dates the result has 5 digits (for example <code>99001</code>); pad it to 6 with a leading zero if you need the full CYYDDD form.</p>
+</section>
+
+<section class="card" aria-labelledby="h-x3">
+  <h2 id="h-x3">YYYYMMDD to Julian date in Excel</h2>
+  <p class="muted">Put a date written as <code>YYYYMMDD</code> (for example <code>20200201</code>) in <code>A8</code> and this formula in <code>B8</code>:</p>
+  <pre tabindex="0" role="region" aria-label="Code example"><code>=CONCAT(YEAR(DATE(LEFT(A8,4),MID(A8,5,2),RIGHT(A8,2)))-1900,RIGHT(CONCAT(&quot;000&quot;,DAYS(DATE(LEFT(A8,4),MID(A8,5,2),RIGHT(A8,2)),DATE(YEAR(DATE(LEFT(A8,4),MID(A8,5,2),RIGHT(A8,2))),1,1))+1),3))</code></pre>
+  <p class="note"><code>20200201</code> returns <code>120032</code> (1 February 2020 is day 32).</p>
+</section>
+
+<section class="card" aria-labelledby="h-sql">
+  <h2 id="h-sql">JDE dates in SQL</h2>
+  <p class="muted"><strong>DB2 / AS400:</strong> convert a Julian date column to a date (the example uses the F4311 columns <code>pdcndj</code> and <code>pdtrdj</code>, which hold dates in 1900000 + CYYDDD form):</p>
+  <pre tabindex="0" role="region" aria-label="Code example"><code>case pdcndj
+    when 0 then &#x27; &#x27;
+    else char(DATE(CHAR(1900000 + pdcndj))) end,
+case pdtrdj
+    when 0 then &#x27;0&#x27;
+    else char(DATE(CHAR(1900000 + pdtrdj))) end</code></pre>
+  <p class="muted"><strong>DB2 / AS400:</strong> today's date as a JDE Julian date, and today plus 60 days:</p>
+  <pre tabindex="0" role="region" aria-label="Code example"><code>select
+  concat(concat(&#x27;1&#x27;,substr(year(current_date),3,2)),lpad(dayofyear(current_date),3,0))
+from sysibm.sysdummy1;
+
+select
+  cast(concat(concat(&#x27;1&#x27;,substr(year(current_date + 60 days),3,2)),lpad(dayofyear(current_date + 60 days),3,0)) as int)
+from sysibm.sysdummy1;</code></pre>
+  <p class="note">The leading <code>1</code> is the century digit for 2000–2099.</p>
+  <p class="muted"><strong>SQL Server:</strong> convert a Julian date column (here <code>A1UPMJ</code>) to a datetime:</p>
+  <pre tabindex="0" role="region" aria-label="Code example"><code>CASE
+    WHEN A1UPMJ = 0 OR A1UPMT IS NULL THEN NULL
+    ELSE
+  CAST(DATEADD(DAY,(A1UPMJ % 1000) - 1, DATEFROMPARTS(1900 + (A1UPMJ / 1000), 1, 1)) AS DATETIME)
+END AS JDE_DateTime</code></pre>
+  <p class="muted"><strong>SQL Server:</strong> convert a JDE time column (here <code>abupmt</code>, stored as HHMMSS) to a time:</p>
+  <pre tabindex="0" role="region" aria-label="Code example"><code>cast(STR(FLOOR(abupmt / 10000), 2, 0) + &#x27;:&#x27; + RIGHT(STR(FLOOR(abupmt / 100), 6, 0), 2) + &#x27;:&#x27; + RIGHT(STR(abupmt), 2) as datetime)</code></pre>
+</section>
+
