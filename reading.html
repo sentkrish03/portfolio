@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading — Senthilkumar Krishnan</title>
+<meta name="description" content="What Senthilkumar Krishnan is reading: notes and takeaways.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html">Senthil<span>.</span></a>
+    <ul>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="reading.html">Reading</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a class="btn primary" href="index.html#contact">Get in touch</a>
+  </div>
+</header>
+<main>
+  <div class="wrap page-head">
+    <div class="eyebrow">Reading</div>
+    <h1>What I'm reading.</h1>
+    <p>Articles, docs and books I find useful, with a short note on what stuck.</p>
+  </div>
+  <div class="wrap" style="padding-bottom:72px">
+    <div class="filters" id="filters" aria-label="Filter by tag"></div>
+    <div class="posts" id="posts"></div>
+  </div>
+</main>
+<footer>© <span id="y"></span> Senthilkumar Krishnan · Montréal, Canada</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+<script>
+/* ADD A POST: copy one block below to the TOP of the list, change the text,
+   save, upload reading.html. date format: YYYY-MM-DD. */
+const POSTS = [
+  {
+    date: "2026-12-17",
+    title: "Example entry — replace me",
+    url: "https://example.com",
+    source: "example.com",
+    note: "A sentence or two on the main takeaway and why it matters to you.",
+    tags: ["JDE"]
+  }
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let active = null;
+function render() {
+  const tags = [...new Set(POSTS.flatMap(p => p.tags))].sort();
+  document.getElementById('filters').innerHTML = tags.length < 2 ? '' :
+    ['All', ...tags].map(t => `<button aria-pressed="${(t==='All'&&!active)||t===active}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  const list = POSTS.filter(p => !active || p.tags.includes(active))
+    .sort((a,b) => b.date.localeCompare(a.date));
+  document.getElementById('posts').innerHTML = list.length ? list.map(p => `
+    <article class="post">
+      <time datetime="${p.date}">${new Date(p.date+'T00:00').toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'})}${p.source?' · '+esc(p.source):''}</time>
+      <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
+      <p>${esc(p.note)}</p>
+      <ul class="chips">${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    </article>`).join('') : '<p class="empty">Nothing here yet.</p>';
+}
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  active = b.dataset.t === 'All' ? null : b.dataset.t; render();
+});
+render();
+</script>
+</body>
+</html>
