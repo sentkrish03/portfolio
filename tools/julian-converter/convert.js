@@ -38,3 +38,29 @@ export function parseCalendar(text) {
 export const iso = (dt) => `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1, 2)}-${pad(dt.getUTCDate(), 2)}`;
 export const long = (dt) => dt.toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 export { pad };
+
+// Accepts either a JDE Julian date (5–6 digits) or a calendar date.
+export function parseAny(text) {
+  const s = String(text || '').trim();
+  if (!s) throw new Error('Enter a date.');
+  return /^\d{5,6}$/.test(s) ? julianToDate(s) : parseCalendar(s);
+}
+
+export const todayUTC = () => { const n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); };
+export const addDays = (dt, n) => new Date(dt.getTime() + n * DAY);
+export const dayOfYear = (dt) => Math.round((dt - Date.UTC(dt.getUTCFullYear(), 0, 1)) / DAY) + 1;
+export const daysInYear = (y) => (isLeap(y) ? 366 : 365);
+
+// Whole days from a to b (negative if b is earlier), weekdays in that span, and a calendar y/m/d breakdown.
+export function between(a, b) {
+  let [from, to] = a <= b ? [a, b] : [b, a];
+  const days = Math.round((to - from) / DAY);
+  let weekdays = 0;
+  for (let i = 0; i < days; i++) { const w = addDays(from, i).getUTCDay(); if (w !== 0 && w !== 6) weekdays++; }
+  let y = to.getUTCFullYear() - from.getUTCFullYear();
+  let m = to.getUTCMonth() - from.getUTCMonth();
+  let d = to.getUTCDate() - from.getUTCDate();
+  if (d < 0) { m--; d += new Date(Date.UTC(to.getUTCFullYear(), to.getUTCMonth(), 0)).getUTCDate(); }
+  if (m < 0) { y--; m += 12; }
+  return { days: Math.round((b - a) / DAY), abs: days, weekdays, y, m, d };
+}

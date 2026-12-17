@@ -1,0 +1,6 @@
+{
+  "title": "Orchestrator JSON Tester",
+  "summary": "Validate, pretty-print, minify, sort and compare the JSON you send to and get back from JD Edwards Orchestrator and AIS. Errors show the exact line and column.",
+  "tags": ["JDE", "Orchestrator", "Integration", "JSON"],
+  "date": "2026-12-18"
+}

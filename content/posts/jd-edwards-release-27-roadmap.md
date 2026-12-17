@@ -73,5 +73,6 @@ If you take one action this week, make it an inventory: servers, bit-ness, Tools
 # Sources
 
 - Oracle, [JD Edwards Roadmap: Modernization without disruption (November 2026, PDF)](https://docs.oracle.com/cd/E84502_01/learnjde/asset/pdf/jde-roadmap.pdf)
+- Forza, [Oracle JD Edwards Roadmap: What Does Release 27 Mean for Your Environment?](https://forza-erpplus.com/en/insights/news/jd-edwards-release-27-roadmap/), a partner summary of an Oracle Tech Task Force session
 
 This post is my own summary and opinion. Product plans and dates belong to Oracle and may change, so confirm them against Oracle's official announcements.
