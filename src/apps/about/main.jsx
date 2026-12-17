@@ -10,7 +10,7 @@ mount(
   <Layout current="about">
       <div className="wrap"><Breadcrumbs trail={[['Home', '/'], ['About']]} /></div>
     <div className="wrap page-head">
-      <div className="eyebrow">Solution Architect · Montréal, Canada</div>
+      <div className="eyebrow">Senior Solutions Architect · ERP Modernization · Digital Transformation</div>
       <h1>About me</h1>
       <p>Who I am, what I work with, where I've worked and what I've studied.</p>
     </div>

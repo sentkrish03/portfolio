@@ -3,7 +3,7 @@ import Layout from '../../shared/Layout.jsx';
 import { Card } from '../../shared/Card.jsx';
 import { items } from 'virtual:site-content';
 
-const STATS = [['15+', 'years in JD Edwards'], ['4', 'global employers'], ['Masters', 'Software Engineering'], ['2', 'countries · India & Canada']];
+const STATS = [['17+', 'years in JD Edwards'], ['4', 'global employers'], ['Masters', 'Software Engineering'], ['2', 'countries · India & Canada']];
 const SERVICES = [
   ['Solution architecture', 'I own the technical design of JD Edwards solutions end to end, from functional requirements to specifications, build guidance and testing.'],
   ['Integrations & interfaces', 'I choose the right way to extend or integrate EnterpriseOne, from business services to batch interfaces, so systems talk reliably.'],
@@ -26,7 +26,7 @@ mount(
     <section className="wrap home-hero" aria-labelledby="hero-title">
       <div className="eyebrow">Solution Architect · Montréal, Canada</div>
       <h1 id="hero-title">Making ERP <em>work</em> for the business.</h1>
-      <p className="lead">I'm Senthilkumar Krishnan. For over 15 years I've designed, built and supported Oracle JD Edwards EnterpriseOne systems, turning business needs into reliable, well-documented technical solutions.</p>
+      <p className="lead">I'm Senthilkumar Krishnan. For over 17 years I've designed, built and supported Oracle JD Edwards EnterpriseOne systems, turning business needs into reliable, well-documented technical solutions.</p>
       <div className="cta">
         <a className="btn primary" href="/tools/">See my tools</a>
         <a className="btn ghost" href="/about/">About me</a>
