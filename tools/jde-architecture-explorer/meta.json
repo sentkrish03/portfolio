@@ -1,0 +1,6 @@
+{
+  "title": "JDE Architecture Explorer",
+  "summary": "An interactive map of JD Edwards EnterpriseOne: the big picture, the layers from browser to database, how a form request moves through the model, view and controller roles, and which servers are core or optional, a full component-by-component guide to Oracle's System Overview Guide, and a platform table.",
+  "tags": ["JDE", "Architecture", "EnterpriseOne", "Reference"],
+  "date": "2026-01-30"
+}

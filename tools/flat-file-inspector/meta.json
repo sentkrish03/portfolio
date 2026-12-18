@@ -2,5 +2,5 @@
   "title": "Flat File Inspector",
   "summary": "Drop in a CSV, pipe, tab or fixed-width file to see its delimiter, columns, widths and problem rows before you load it into JD Edwards. It runs in your browser.",
   "tags": ["JDE", "Integration", "Files", "Utility"],
-  "date": "2026-12-19"
+  "date": "2026-01-19"
 }

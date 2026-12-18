@@ -2,5 +2,5 @@
   "title": "JSON, XML and CSV Converter",
   "summary": "Convert between JSON, XML and CSV in your browser, with options for delimiters, header rows, element names and number detection. Handy for integration testing.",
   "tags": ["Integration", "JSON", "XML", "CSV", "Utility"],
-  "date": "2026-12-19"
+  "date": "2026-01-26"
 }

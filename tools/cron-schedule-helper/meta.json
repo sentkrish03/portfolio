@@ -2,5 +2,5 @@
   "title": "Cron and Schedule Helper",
   "summary": "Build a cron schedule from simple choices, or paste one to decode it. See a plain-English description and the next run times, with notes for JD Edwards job scheduling.",
   "tags": ["JDE", "Scheduling", "Cron", "Utility"],
-  "date": "2026-12-19"
+  "date": "2026-01-15"
 }

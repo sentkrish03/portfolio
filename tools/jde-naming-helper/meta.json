@@ -2,5 +2,5 @@
   "title": "JDE Naming Helper",
   "summary": "Decode JD Edwards names such as F4211, SDDOCO, P4210 or R42800, and look up system codes, table column prefixes and object-type prefixes.",
   "tags": ["JDE", "Reference", "Data dictionary"],
-  "date": "2026-12-18"
+  "date": "2026-01-08"
 }
