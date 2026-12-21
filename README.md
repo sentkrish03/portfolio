@@ -20,3 +20,9 @@ The text of the About page is plain HTML in `src/apps/about/about.html`. Edit it
     npm install
     npm run dev       # live preview
     npm run build     # same build GitHub runs
+
+## Search engines (SEO)
+`plugins/seo.js` adds, at build time, a canonical URL, Open Graph / Twitter preview tags and schema.org
+structured data to every page, and writes `robots.txt` and `sitemap.xml` (every page, tool and post).
+New tools and posts are included automatically. To verify the site in Google Search Console with the
+"HTML tag" method, paste the code into `GOOGLE_SITE_VERIFICATION` in that file.

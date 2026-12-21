@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parsePost } from '../src/shared/frontmatter.js';
+import { addSeo, postTags, robotsTxt, sitemapXml, escAttr } from './seo.js';
 
 const VIRTUAL = 'virtual:site-content';
 const THEME_SNIPPET = "<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>";
@@ -50,14 +51,13 @@ export function toItems(posts, tools) {
   return items.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 }
 
-function escAttr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
-
 export function renderPostPage(template, post) {
   const data = JSON.stringify({ slug: post.slug, title: post.title, date: post.date, category: post.category, tags: post.tags, body: post.body, source: post.source, image: post.image })
     .replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   const title = post.title.replace(/</g, '&lt;') + ' — Senthilkumar Krishnan';
   let html = template.replace(/<title>[\s\S]*?<\/title>/, '<title>' + title + '</title>');
   html = html.replace(/<meta name="description"[^>]*>/, '<meta name="description" content="' + escAttr(post.summary) + '">');
+  html = html.replace('</head>', postTags(post, title.replace(/&lt;/g, '<')) + '\n</head>');
   return html.replace('</head>', '<script type="application/json" id="post-data">' + data + '</script>\n</head>');
 }
 
@@ -72,7 +72,10 @@ export default function contentPlugin() {
       if (id !== '\0' + VIRTUAL) return null;
       return 'export const items = ' + JSON.stringify(toItems(readPosts(root), readTools(root))) + ';';
     },
-    transformIndexHtml: { order: 'pre', handler: (html) => html.replace('</head>', THEME_SNIPPET + '\n</head>') },
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html, ctx) => addSeo(html, path.relative(root, ctx.filename).split(path.sep).join('/'), readTools(root)).replace('</head>', THEME_SNIPPET + '\n</head>'),
+    },
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const m = (req.url || '').split('?')[0].match(/^\/insights\/([^/]+)\/?$/);
@@ -85,6 +88,10 @@ export default function contentPlugin() {
       });
     },
     closeBundle() {
+      if (fs.existsSync(path.join(root, outDir))) {
+        fs.writeFileSync(path.join(root, outDir, 'robots.txt'), robotsTxt());
+        fs.writeFileSync(path.join(root, outDir, 'sitemap.xml'), sitemapXml(readPosts(root), readTools(root)));
+      }
       if (!fs.existsSync(path.join(root, outDir, 'post.html'))) return;
       const tpl = fs.readFileSync(path.join(root, outDir, 'post.html'), 'utf8');
       for (const p of readPosts(root).filter((x) => x.body)) {
