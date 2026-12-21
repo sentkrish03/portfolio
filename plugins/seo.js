@@ -8,16 +8,16 @@ export const DEFAULT_IMAGE = '/og-image.png';
 // (only the content="..." value). Leave empty if you verified the domain by DNS.
 export const GOOGLE_SITE_VERIFICATION = '';
 
-// Google Tag Manager container. Analytics and other tags are set up at tagmanager.google.com,
-// not here. Leave empty to turn it off. It is not added to the admin page.
-export const GTM_ID = 'GTM-5TVHDKVP';
-const GTM_HEAD = GTM_ID ? "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','" + GTM_ID + "');</script>" : '';
-const GTM_BODY = GTM_ID ? '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' + GTM_ID + '" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>' : '';
+// Google Analytics 4 measurement ID (Analytics > Admin > Data streams). Leave empty to turn it off.
+// It is not added to the admin page.
+export const GA_ID = 'G-KJ6XCQ0MGM';
+const GA_HEAD = GA_ID ? '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>\n'
+  + "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" + GA_ID + "');</script>" : '';
 
-/** Adds Google Tag Manager to a page (head script + body noscript). */
-export function addGtm(html) {
-  if (!GTM_ID || html.includes('googletagmanager.com/gtm.js')) return html;
-  return html.replace('</head>', GTM_HEAD + '\n</head>').replace(/<body([^>]*)>/, '<body$1>\n' + GTM_BODY);
+/** Adds Google Analytics to a page. */
+export function addAnalytics(html) {
+  if (!GA_ID || html.includes('gtag/js?id=')) return html;
+  return html.replace('</head>', GA_HEAD + '\n</head>');
 }
 
 const PERSON = {
@@ -116,7 +116,7 @@ export function addSeo(html, file, tools) {
     return html.replace('</head>', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n</head>');
   }
   const noindex = path === '/404.html';
-  return addGtm(html).replace('</head>', headTags({ path, title, description, noindex, schema: schemaFor(path, title, description, tools) }) + '\n</head>');
+  return addAnalytics(html).replace('</head>', headTags({ path, title, description, noindex, schema: schemaFor(path, title, description, tools) }) + '\n</head>');
 }
 
 /** Tags for one post at /insights/<slug>/. */
