@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parsePost } from '../src/shared/frontmatter.js';
-import { addSeo, postTags, robotsTxt, sitemapXml, escAttr } from './seo.js';
+import { addSeo, addGtm, postTags, robotsTxt, sitemapXml, escAttr } from './seo.js';
 
 const VIRTUAL = 'virtual:site-content';
 const THEME_SNIPPET = "<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>";
@@ -58,6 +58,7 @@ export function renderPostPage(template, post) {
   let html = template.replace(/<title>[\s\S]*?<\/title>/, '<title>' + title + '</title>');
   html = html.replace(/<meta name="description"[^>]*>/, '<meta name="description" content="' + escAttr(post.summary) + '">');
   html = html.replace('</head>', postTags(post, title.replace(/&lt;/g, '<')) + '\n</head>');
+  html = addGtm(html);
   return html.replace('</head>', '<script type="application/json" id="post-data">' + data + '</script>\n</head>');
 }
 

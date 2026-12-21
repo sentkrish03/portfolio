@@ -26,3 +26,5 @@ The text of the About page is plain HTML in `src/apps/about/about.html`. Edit it
 structured data to every page, and writes `robots.txt` and `sitemap.xml` (every page, tool and post).
 New tools and posts are included automatically. To verify the site in Google Search Console with the
 "HTML tag" method, paste the code into `GOOGLE_SITE_VERIFICATION` in that file.
+Google Tag Manager (`GTM_ID` in `plugins/seo.js`) is added to every page except `/admin/`; set up
+Google Analytics and other tags in Tag Manager itself.
