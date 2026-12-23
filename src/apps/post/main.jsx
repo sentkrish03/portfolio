@@ -17,11 +17,15 @@ function Post() {
   return (
     <Layout current={post.category === 'Tools' ? 'tools' : 'insights'}>
       <article className="article wrap">
-        <Breadcrumbs trail={[['Home', '/'], post.category === 'Tools' ? ['Tools', '/tools/'] : ['Insights', '/insights/'], [post.title]]} />
-        <p className="meta"><a className="cat" href={catHref(post.category)}>{post.category}</a> · <time dateTime={post.date}>{d}</time> · {mins} min read</p>
-        <h1>{post.title}</h1>
-        {post.tags.length > 0 && <Hashtags tags={post.tags} />}
-        {post.image && <figure className="cover"><img src={post.image} alt="" decoding="async" /></figure>}
+        <header className={'article-head' + (post.image ? ' has-cover' : '')}>
+          <div>
+            <Breadcrumbs trail={[['Home', '/'], post.category === 'Tools' ? ['Tools', '/tools/'] : ['Insights', '/insights/'], [post.title]]} />
+            <p className="meta"><a className="cat" href={catHref(post.category)}>{post.category}</a> · <time dateTime={post.date}>{d}</time> · {mins} min read</p>
+            <h1>{post.title}</h1>
+            {post.tags.length > 0 && <Hashtags tags={post.tags} />}
+          </div>
+          {post.image && <figure className="cover"><img src={post.image} alt="" decoding="async" /></figure>}
+        </header>
         <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
       </article>
     </Layout>

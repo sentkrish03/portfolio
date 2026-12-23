@@ -259,6 +259,13 @@ section[id] h2{font-size:clamp(1.7rem,1.1rem + 2.4vw,2.7rem);margin:8px 0 clamp(
 .prose figure,.cover{margin:1.6em 0}
 .prose figcaption{margin-top:8px;font-size:.88rem;color:var(--muted);text-align:center}
 .prose hr{border:0;border-top:1px solid var(--line)}
+/* Desktop: posts use the full width, like the other pages. */
+@media (min-width:1000px){
+  .article{max-width:none}
+  .article-head.has-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4vw,72px);align-items:center;margin-bottom:clamp(32px,4vw,56px)}
+  .article-head .cover{margin:0}
+  .prose figure img{max-height:640px;margin-inline:auto}
+}
 
 
 /* ---------- home sections, pills, contact page ---------- */
