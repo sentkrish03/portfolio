@@ -26,12 +26,27 @@ If you know Orchestrator, you already know most of the idea. An orchestration ha
 
 ![The assistant asks the MCP server, which calls AIS and Orchestrator. JDE security and business logic still apply.](/images/posts/jde-mcp-flow.svg)
 
+# How is MCP different from REST?
+
+JDE already has REST services through AIS, so this is a fair question. The short answer: REST is how one program calls another. MCP is how an AI assistant finds out what it can call, and then calls it.
+
+![With REST, a developer decides every call in advance. With MCP, the assistant picks from a list of tools, and the same AIS services still do the work.](/images/posts/jde-mcp-vs-rest.svg)
+
+- **Who it is built for.** REST serves any program. MCP is designed for AI applications.
+- **Who decides what to call.** With REST, a developer writes each call in advance. With MCP, the assistant chooses while it is working on a question.
+- **How it learns what exists.** With REST, a developer reads the documentation. With MCP, the assistant asks the server for its list of tools.
+- **What a call looks like.** REST uses many URLs with GET, POST and so on. MCP sends the same style of message (JSON-RPC) every time, often to a single web address.
+- **When to use it.** REST suits fixed, repeatable integrations. MCP suits questions that change from one user to the next.
+
+They work together. An MCP server for JDE can call the AIS REST services behind the scenes, so MCP does not replace them.
+
 # What Oracle has said so far
 
 - An MCP server for EnterpriseOne appears on Oracle's November 2026 roadmap, without a date or a detailed description.
-- Partner reports describe two servers: one for AIS, which covers business data and orchestrations, and one for Server Manager, which covers administration.
-- Each server can reportedly be turned on or off, with security controls over what a caller can do.
-- Partners do not agree on timing. One says it comes with the Release 27 tools upgrade. Another says it will not be there immediately.
+- Oracle plans to cover two areas: AIS, for business data and orchestrations, and Server Manager, for administration.
+- Oracle has not published a release date that I could find, so treat the timing as open.
+
+![How the planned MCP support could fit into a JDE landscape. This is my own drawing of the announced plans, not an Oracle diagram.](/images/posts/jde-mcp-landscape.svg)
 
 # The example: can we ship 200 bikes by Friday?
 
@@ -52,6 +67,8 @@ This is what happens next:
 5. It answers in plain language and says what the answer depends on.
 
 > Yes, if Thursday's receipt arrives on time. You have 80 available now, and a purchase order for 150 is due Thursday. If it is late, you can ship 80 on Friday and the remaining 120 after it arrives. Shall I prepare the sales order for your review?
+
+![The same conversation, step by step. Solid lines are requests and dashed lines are answers.](/images/posts/jde-mcp-sequence.svg)
 
 Maria decides. If she says yes, the assistant calls a third tool that creates the order through an orchestration, so the normal JDE validation still runs.
 
@@ -117,6 +134,8 @@ A tool is only as good as the business rule behind it. For Maria's question, som
 - **What needs approval.** Reading stock is low risk. Creating an order should need a person to confirm.
 - **How to test it.** Write the questions users really ask, with the expected answers.
 
+![A sensible approval pattern: reading goes straight through, changing something waits for a person. JDE security applies to both.](/images/posts/jde-mcp-read-write.svg)
+
 A simple template works well: *the question, the data needed, the rule, who can use it, and whether it changes anything in JDE*.
 
 # Other questions that fit this pattern
@@ -147,7 +166,6 @@ This work is useful even if Oracle's plans change, because clean, documented orc
 
 - Oracle, [JD Edwards Roadmap (November 2026, PDF)](https://docs.oracle.com/cd/E84502_01/learnjde/asset/pdf/jde-roadmap.pdf)
 - Quest Oracle Community, [Oracle JD Edwards Modernization Without Disruption](https://questoraclecommunity.org/learn/blogs/if26-oracle-jd-edwards-modernization-without-disruption-a-practical-path-forward/)
-- Argano, [JD Edwards Release 27: Why Staying Current Is the Key](https://argano.com/insights/articles/jd-edwards-release-27-why-staying-current-is-the-key-to-redwood-java-21-and-ai.html)
-- Terillium, [JD Edwards Release 27 Preview](https://terillium.com/jd-edwards-release-27-preview/)
+- Model Context Protocol, [Architecture overview](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)
 
 This post is my own summary and opinion. Product plans and dates belong to Oracle and may change, so confirm them against Oracle's official announcements.
