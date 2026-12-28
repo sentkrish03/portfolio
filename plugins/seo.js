@@ -8,18 +8,6 @@ export const DEFAULT_IMAGE = '/og-image.png';
 // (only the content="..." value). Leave empty if you verified the domain by DNS.
 export const GOOGLE_SITE_VERIFICATION = '';
 
-// Google Analytics 4 measurement ID (Analytics > Admin > Data streams). Leave empty to turn it off.
-// It is not added to the admin page.
-export const GA_ID = 'G-KJ6XCQ0MGM';
-const GA_HEAD = GA_ID ? '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>\n'
-  + "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" + GA_ID + "');</script>" : '';
-
-/** Adds Google Analytics to a page. */
-export function addAnalytics(html) {
-  if (!GA_ID || html.includes('gtag/js?id=')) return html;
-  return html.replace('</head>', GA_HEAD + '\n</head>');
-}
-
 const PERSON = {
   '@type': 'Person',
   '@id': SITE + '/#person',
@@ -98,7 +86,7 @@ function schemaFor(path, title, description, tools) {
       }, crumbs([['Home', '/'], ['Tools', '/tools/'], [meta.title || title, path]])],
     };
   }
-  const section = { '/tools/': 'Tools', '/reading/': 'Reading', '/insights/': 'Insights', '/contact/': 'Contact' }[path];
+  const section = { '/privacy/': 'Privacy', '/tools/': 'Tools', '/reading/': 'Reading', '/insights/': 'Insights', '/contact/': 'Contact' }[path];
   if (section) {
     return { '@graph': [{ '@type': path === '/contact/' ? 'ContactPage' : 'CollectionPage', url: abs(path), name: title, description, isPartOf: { '@id': WEBSITE['@id'] }, author: { '@id': PERSON['@id'] } }, crumbs([['Home', '/'], [section, path]])] };
   }
@@ -116,7 +104,7 @@ export function addSeo(html, file, tools) {
     return html.replace('</head>', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n</head>');
   }
   const noindex = path === '/404.html';
-  return addAnalytics(html).replace('</head>', headTags({ path, title, description, noindex, schema: schemaFor(path, title, description, tools) }) + '\n</head>');
+  return html.replace('</head>', headTags({ path, title, description, noindex, schema: schemaFor(path, title, description, tools) }) + '\n</head>');
 }
 
 /** Tags for one post at /insights/<slug>/. */
@@ -150,6 +138,7 @@ export function sitemapXml(posts, tools) {
     ['/insights/', posts.map((p) => p.date).sort().pop(), '0.8'],
     ['/reading/', null, '0.5'],
     ['/contact/', null, '0.5'],
+    ['/privacy/', null, '0.2'],
     ...tools.map((t) => ['/tools/' + t.slug + '/', t.date, '0.7']),
     ...posts.filter((p) => p.body).map((p) => ['/insights/' + p.slug + '/', p.date, '0.7']),
   ];

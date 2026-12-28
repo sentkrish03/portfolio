@@ -575,3 +575,13 @@ body::after{background:radial-gradient(circle,rgb(20 90 55 / .30),transparent 68
 .cert{border-left-color:#3F7556}
 .contact .form input:focus,.contact .form textarea:focus{box-shadow:0 0 0 4px rgb(120 180 140 / .55)}
 .contact :focus-visible{outline-color:#F3EADB}
+
+/* Analytics consent and the footer button that reopens it. */
+.consent{position:fixed;z-index:40;left:16px;right:16px;bottom:16px;max-width:440px;padding:16px 18px;border-radius:20px;background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:var(--shadow-md);font-size:.9rem}
+.consent p{margin:0 0 12px}
+.consent div{display:flex;gap:10px}
+.consent .btn{flex:1}
+.linklike{background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:.92rem;color:var(--muted);cursor:pointer}
+.linklike:hover{color:var(--accent);text-decoration:underline}
+.contact .form .note{font-size:.85rem}
+.contact .form .note a{color:#F3EADB}

@@ -16,6 +16,7 @@ const input = {
   about: path.join(root, 'about/index.html'),
   insights: path.join(root, 'insights/index.html'),
   contact: path.join(root, 'contact/index.html'),
+  privacy: path.join(root, 'privacy/index.html'),
   admin: path.join(root, 'admin/index.html'),
   post: path.join(root, 'post.html'),
   notfound: path.join(root, '404.html'),

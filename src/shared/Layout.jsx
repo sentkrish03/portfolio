@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './site.css';
+import Consent, { openConsent } from './Consent.jsx';
 
 const NAV = [
   ['home', 'Home', '/'],
@@ -110,11 +111,14 @@ export default function Layout({ current, copy, children }) {
             <ul>
               {NAV.map(([key, label, href]) => <li key={key}><a href={href}>{label}</a></li>)}
               <li><a href="/contact/">Contact</a></li>
+              <li><a href="/privacy/">Privacy</a></li>
+              <li><button type="button" className="linklike" onClick={openConsent}>Cookie choices</button></li>
             </ul>
           </nav>
           <p className="copy">{copy || `© ${new Date().getFullYear()} Senthilkumar Krishnan. All rights reserved.`}</p>
         </div>
       </footer>
+      <Consent />
     </>
   );
 }

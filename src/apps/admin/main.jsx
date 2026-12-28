@@ -9,7 +9,8 @@ import { normalizeLink } from './link.js';
 import './admin.css';
 
 const POSTS_DIR = 'content/posts';
-const VAULT_PATH = 'public/vault.json';
+// The encrypted token stays in this browser only; it is never part of the site or the repository.
+const VAULT_KEY = 'adminVault';
 const today = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
 const slugify = (t) => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'post';
 // Shrinks a photo in the browser (max 1600px wide, JPEG) so pages stay fast, then returns base64.
@@ -49,11 +50,10 @@ function Login({ onIn }) {
     if (!u || !p) return setMsg({ text: 'Enter your username and password.', err: true });
     setBusy(true); setMsg({ text: 'Signing in…' });
     try {
-      const r = await fetch('/vault.json', { cache: 'no-store' });
-      if (r.status === 404) return setMsg({ text: 'No sign-in has been created yet. Open "First-time setup" below.', err: true });
-      if (!r.ok) throw new Error('Could not load the sign-in file (' + r.status + ').');
+      const saved = localStorage.getItem(VAULT_KEY);
+      if (!saved) return setMsg({ text: 'No sign-in has been created in this browser yet. Open "First-time setup" below.', err: true });
       let cfg;
-      try { cfg = await unseal(await r.json(), u, p); }
+      try { cfg = await unseal(JSON.parse(saved), u, p); }
       catch (err) {
         fails.current++; if (fails.current >= 5) { lockUntil.current = Date.now() + 30000; fails.current = 0; }
         await new Promise((res) => setTimeout(res, 1000));
@@ -82,7 +82,7 @@ function Login({ onIn }) {
       await gh.checkRepo();
       setSetupMsg({ text: 'Encrypting and saving…' });
       const vault = await seal(cfg, u, p);
-      await gh.write(VAULT_PATH, JSON.stringify(vault) + '\n', 'Update admin sign-in', await gh.sha(VAULT_PATH));
+      localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
       sessionStorage.setItem('adminCfg', JSON.stringify(cfg));
       onIn(cfg);
     } catch (err) { setSetupMsg({ text: friendly(err), err: true }); }
@@ -101,7 +101,7 @@ function Login({ onIn }) {
       <Msg m={msg} />
       <details>
         <summary>First-time setup, or changing your password</summary>
-        <p className="hint">This creates your username and password. They lock your GitHub token: it is encrypted in your browser with them and saved to your repository as <code>public/vault.json</code>. Nobody can read the token without them, and nothing is sent anywhere except GitHub. If you forget the password, run this setup again with a token.</p>
+        <p className="hint">This creates your username and password. They lock your GitHub token: it is encrypted with them and kept in this browser only. It is never saved to your repository or your site, and it is sent only to GitHub. Do this once on each computer you publish from. If you forget the password or clear your browser data, run this setup again with a token.</p>
         <ol>
           <li>On GitHub, open <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong>.</li>
           <li>Under <strong>Repository access</strong>, choose <strong>Only select repositories</strong> and pick your site repository.</li>
@@ -120,7 +120,7 @@ function Login({ onIn }) {
             <label>Choose a password (12+ characters)<input ref={ref('n-pass')} type="password" autoComplete="new-password" /></label>
             <label>Repeat the password<input ref={ref('n-pass2')} type="password" autoComplete="new-password" /></label>
           </div>
-          <p className="hint">Use a long passphrase, such as four random words. A short password can be guessed by someone who downloads <code>vault.json</code>.</p>
+          <p className="hint">Use a long passphrase, such as four random words. Only set this up on a computer you trust.</p>
           <div className="actions"><button className="btn primary" type="submit" disabled={setupBusy}>Create sign-in</button></div>
         </form>
         <Msg m={setupMsg} />

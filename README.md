@@ -26,4 +26,4 @@ The text of the About page is plain HTML in `src/apps/about/about.html`. Edit it
 structured data to every page, and writes `robots.txt` and `sitemap.xml` (every page, tool and post).
 New tools and posts are included automatically. To verify the site in Google Search Console with the
 "HTML tag" method, paste the code into `GOOGLE_SITE_VERIFICATION` in that file.
-Google Analytics (`GA_ID` in `plugins/seo.js`) is added to every page except `/admin/`.
+Google Analytics (`GA_ID` in `src/shared/Consent.jsx`) loads only after a visitor accepts, and never on `/admin/`.
