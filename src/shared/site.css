@@ -3,13 +3,14 @@
    ========================================================= */
 :root{
   /* colour */
-  --bg:#f6f5f1; --surface:#ffffff; --surface-2:#faf9f6; --ink:#14171c; --muted:#555d68; --line:#e2dfd7;
-  --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#d9efec; --accent-2:#4f46e5;
-  --glow:rgb(15 118 110 / .14); --glow-2:rgb(79 70 229 / .10);
-  --danger:#b42318; --field:#737a83;
+  --bg:#F3EADB; --surface:#FBF6EC; --surface-2:#F7F0E3; --ink:#10231A; --muted:#54655B; --line:#E0D3BD;
+  --accent:#14301F; --accent-ink:#F3EADB; --accent-soft:#E3DCC8; --accent-2:#14301F;
+  --coral:#FF7F50; --coral-ink:#A8431F; --on-coral:#0C1C13;
+  --glow:rgb(255 127 80 / .16); --glow-2:rgb(20 48 31 / .10);
+  --danger:#A82015; --field:#6F7A70;
   --thumb-l:91%; --thumb-t:24%;
-  --shadow-sm:0 1px 2px rgb(20 24 31 / .06);
-  --shadow-md:0 14px 30px -14px rgb(20 24 31 / .28);
+  --shadow-sm:0 1px 2px rgb(20 48 31 / .08);
+  --shadow-md:0 18px 34px -18px rgb(20 48 31 / .35);
   color-scheme:light;
   /* shape + space */
   --radius:16px; --radius-lg:28px;
@@ -18,22 +19,24 @@
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0b0e12; --surface:#12161c; --surface-2:#0f1318; --ink:#eceef0; --muted:#a0a9b3; --line:#232a33;
-  --accent:#4fd1c5; --accent-ink:#06211e; --accent-soft:#12302d; --accent-2:#9aa8ff;
-  --glow:rgb(79 209 197 / .13); --glow-2:rgb(154 168 255 / .10);
-  --danger:#ff8a80; --field:#7d8894;
+  --bg:#07130D; --surface:#0E2016; --surface-2:#0B1A12; --ink:#F3EADB; --muted:#BFC9BC; --line:#1F3A2B;
+  --accent:#E9DFCB; --accent-ink:#0C1C13; --accent-soft:#14301F; --accent-2:#F3EADB;
+  --coral:#FF7F50; --coral-ink:#FF9870; --on-coral:#0C1C13;
+  --glow:rgb(255 127 80 / .12); --glow-2:rgb(243 234 219 / .06);
+  --danger:#FFA59C; --field:#8DA092;
   --thumb-l:20%; --thumb-t:80%;
-  --shadow-sm:0 1px 2px rgb(0 0 0 / .4); --shadow-md:0 14px 30px -14px rgb(0 0 0 / .8);
+  --shadow-sm:0 1px 2px rgb(0 0 0 / .4); --shadow-md:0 18px 34px -18px rgb(0 0 0 / .8);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#0b0e12; --surface:#12161c; --surface-2:#0f1318; --ink:#eceef0; --muted:#a0a9b3; --line:#232a33;
-    --accent:#4fd1c5; --accent-ink:#06211e; --accent-soft:#12302d; --accent-2:#9aa8ff;
-    --glow:rgb(79 209 197 / .13); --glow-2:rgb(154 168 255 / .10);
-    --danger:#ff8a80; --field:#7d8894;
+    --bg:#07130D; --surface:#0E2016; --surface-2:#0B1A12; --ink:#F3EADB; --muted:#BFC9BC; --line:#1F3A2B;
+    --accent:#E9DFCB; --accent-ink:#0C1C13; --accent-soft:#14301F; --accent-2:#F3EADB;
+    --coral:#FF7F50; --coral-ink:#FF9870; --on-coral:#0C1C13;
+    --glow:rgb(255 127 80 / .12); --glow-2:rgb(243 234 219 / .06);
+    --danger:#FFA59C; --field:#8DA092;
     --thumb-l:20%; --thumb-t:80%;
-    --shadow-sm:0 1px 2px rgb(0 0 0 / .4); --shadow-md:0 14px 30px -14px rgb(0 0 0 / .8);
+    --shadow-sm:0 1px 2px rgb(0 0 0 / .4); --shadow-md:0 18px 34px -18px rgb(0 0 0 / .8);
   }
 }
 @media (max-width:560px){:root{--header-h:60px}}
@@ -434,3 +437,141 @@ section[id] .sec-side h2{font-size:clamp(1.5rem,1rem + 1.6vw,2.3rem);margin:8px 
 }
 @media (max-width:480px){.job .when::after{display:inline-block;margin-top:6px;margin-left:0}.facts dd{font-size:1.25rem}}
 @media (prefers-reduced-motion:reduce){.sec-main .card{transition:none}.sec-main .card:hover{transform:none}}
+
+/* =========================================================
+   Forest, cream and coral
+   ========================================================= */
+h1,h2,.stat b,.contact h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.eyebrow,.post-card .meta .cat,.article .meta .cat{color:var(--coral-ink)}
+.logo span{color:var(--coral)}
+.nav ul a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+.nav ul a[aria-current="page"]:hover{background:var(--accent);color:var(--accent-ink)}
+.nav .submenu a[aria-current="page"]{color:var(--accent-ink)}
+.nav-actions .btn.primary{background:var(--coral);color:var(--on-coral)}
+.nav-actions .btn.primary:hover{box-shadow:0 10px 22px -10px var(--coral)}
+.btn.ghost{background:transparent;border-color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.home-hero h1 em,.hero h1 em{background:none;color:#D9582B;-webkit-text-fill-color:currentColor}
+.home-hero h1,.hero h1,.page-head h1{letter-spacing:-.015em}
+.card,.stat,.post-card,.tool-card,.widget,.job{border-radius:24px}
+.stat{border:0}
+.stat b{background:none;color:inherit;-webkit-text-fill-color:currentColor}
+.stats .stat:nth-child(4n+1){background:#14301F;color:#F3EADB}
+.stats .stat:nth-child(4n+1) span{color:#D5DECF}
+.stats .stat:nth-child(4n+3){background:var(--coral);color:var(--on-coral)}
+.stats .stat:nth-child(4n+3) span{color:var(--on-coral)}
+.job::before{background:var(--coral)}
+.cert{border-left-color:var(--coral)}
+.contact{background:#14301F;color:#F3EADB;border:0}
+.contact .eyebrow{color:#FF9870}
+.contact p,.contact .form label,.contact .note{color:#D5DECF}
+.contact .btn.primary{background:var(--coral);color:var(--on-coral)}
+.contact .btn.ghost{color:#F3EADB;border-color:#F3EADB}
+.contact .form input,.contact .form textarea{background:#F3EADB;color:#1F3329;border-color:#F3EADB}
+.contact a:not(.btn){color:#F3EADB}
+.contact .form .status.ok{color:#F3EADB}
+.contact .form .status.err,.contact .req{color:#FFB4AB}
+.contact :focus-visible{outline-color:var(--coral)}
+/* Card pictures without a photo: the three colours in turn, not a colour per category. */
+.post-card .thumb:not(.has-img){background:radial-gradient(circle at 85% 110%,rgb(255 127 80 / .75),transparent 55%),#14301F}
+.post-card .thumb:not(.has-img) span{color:#F3EADB}
+.post-grid .post-card:nth-child(3n+2) .thumb:not(.has-img){background:radial-gradient(circle at 12% -10%,rgb(243 234 219 / .55),transparent 55%),var(--coral)}
+.post-grid .post-card:nth-child(3n+2) .thumb:not(.has-img) span{color:var(--on-coral)}
+
+/* The home page hero: words on the left, a picture of systems joined to one hub on the right. */
+.hero-split{display:grid;gap:clamp(24px,5vw,64px);align-items:center}
+@media (min-width:980px){.hero-split{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}}
+.hero-art{display:none;width:100%;max-width:440px;justify-self:end;height:auto}
+@media (min-width:980px){.hero-art{display:block}}
+@media (forced-colors:active){.hero-art{display:none}}
+/* Large coral words need the deeper shade on cream; on forest the full coral reads well. */
+:root[data-theme="dark"] :is(.home-hero,.hero) h1 em{color:var(--coral)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.home-hero,.hero) h1 em{color:var(--coral)}}
+.contact h2{margin-bottom:12px}
+
+/* =========================================================
+   Glass, light and movement
+   ========================================================= */
+:root{--glass:rgb(255 252 245 / .55);--glass-edge:rgb(255 255 255 / .75);--ease:cubic-bezier(.22,.9,.28,1)}
+:root[data-theme="dark"]{--glass:rgb(24 54 38 / .46);--glass-edge:rgb(243 234 219 / .14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgb(24 54 38 / .46);--glass-edge:rgb(243 234 219 / .14)}}
+
+/* Soft coral and green light drifting behind everything, which the glass picks up. */
+body{background:var(--bg)}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(70px);will-change:transform}
+body::before{width:52vmax;height:52vmax;top:-18vmax;right:-14vmax;background:radial-gradient(circle,rgb(255 127 80 / .34),transparent 68%);animation:drift 24s ease-in-out infinite alternate}
+body::after{width:56vmax;height:56vmax;bottom:-22vmax;left:-20vmax;background:radial-gradient(circle,rgb(45 122 90 / .26),transparent 68%);animation:drift 30s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate3d(-7vmax,9vmax,0) scale(1.14)}}
+section[id]:nth-of-type(even),.home-section.alt,.site-footer{background:color-mix(in srgb,var(--glass) 55%,transparent);border-color:var(--glass-edge)}
+
+/* A floating glass menu bar. The blur sits on its own layer so the menus inside can blur too. */
+header.nav{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:10px max(10px,2vw) 0}
+.nav .wrap{position:relative;isolation:isolate;height:calc(var(--header-h) - 6px);padding-inline:clamp(14px,2vw,24px)}
+.nav .wrap::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:var(--glass);border:1px solid var(--glass-edge);box-shadow:0 14px 34px -22px rgb(20 40 30 / .45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}
+.nav .submenu{background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-color:var(--glass-edge)}
+@media (max-width:820px){.nav .nav nav,.nav nav{border:1px solid var(--line);border-radius:22px;top:calc(100% + 8px);overflow:hidden}}
+
+/* Glass cards. */
+.card,.post-card,.tool-card,.widget,.job,.stats .stat:nth-child(even){background:var(--glass);border:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 1px 0 rgb(255 255 255 / .25) inset,0 18px 40px -28px rgb(20 50 35 / .5)}
+.theme-toggle,.menu-toggle,.pills button,.pills a,.tabs button,.pager button,.searchbar input{background-color:var(--glass)}
+.btn.ghost{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:var(--glass)}
+.contact{background:linear-gradient(140deg,rgb(20 48 31 / .96),rgb(8 26 16 / .9)),#14301F;position:relative;overflow:hidden;box-shadow:0 30px 60px -36px rgb(20 50 35 / .7)}
+.contact::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-140px;top:-200px;background:radial-gradient(circle,rgb(255 127 80 / .55),transparent 65%);pointer-events:none}
+.contact>*{position:relative}
+.contact .muted,.contact .form p{color:#D5DECF}
+.contact .form input,.contact .form textarea{transition:box-shadow .3s var(--ease),background .3s}
+.contact .form input:focus,.contact .form textarea:focus{background:#FFF9EE;box-shadow:0 0 0 4px rgb(255 127 80 / .45)}
+
+/* Hover: a slow lift, and a sheen that crosses the button. */
+.card,.post-card,.tool-card,.widget,.job,.stat{transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
+.card:hover,.stat:hover,.job:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgb(20 50 35 / .55)}
+.post-card:hover,.tool-card:hover{transform:translateY(-8px)}
+.post-card .thumb img{transition:transform .8s var(--ease)}
+.post-card:hover .thumb img{transform:scale(1.05)}
+.btn{position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .3s,border-color .3s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgb(255 255 255 / .34) 50%,transparent 70%);translate:-110% 0;transition:translate .7s var(--ease);pointer-events:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover::after{translate:110% 0}
+.nav ul a,.theme-toggle,.pills button,.tabs button{transition:background-color .35s var(--ease),color .35s,border-color .35s}
+
+/* Arriving: the top of the page fades up in turn; the rest rises as it is reached. */
+@keyframes arrive{from{opacity:0;translate:0 22px}}
+.home-hero :is(.eyebrow,h1,.lead,.cta),.page-head>*{animation:arrive .9s var(--ease) both}
+.home-hero h1{animation-delay:.08s}.home-hero .lead{animation-delay:.18s}.home-hero .cta{animation-delay:.28s}
+.home-hero .stats{animation:arrive 1s var(--ease) .36s both}
+.rise{opacity:0;translate:0 34px}
+.rise.in{opacity:1;translate:0 0;transition:opacity .9s var(--ease),translate .9s var(--ease),transform .5s var(--ease)}
+
+/* The drawing floats, and its lines carry a slow pulse. */
+.hero-art{filter:drop-shadow(0 34px 40px rgb(20 50 35 / .3));animation:arrive 1.2s var(--ease) .2s both}
+.hero-art .float{animation:float 7s ease-in-out infinite alternate}
+.hero-art .orbit{transform-origin:200px 200px;animation:spin 60s linear infinite}
+.hero-art .flow{stroke-dasharray:6 14;animation:flow 2.4s linear infinite}
+@keyframes float{to{translate:0 -10px}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes flow{to{stroke-dashoffset:-40}}
+
+/* Moving between pages cross-fades where the browser can do it. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+@media (prefers-reduced-transparency:reduce){:root{--glass:var(--surface)}body::before,body::after{display:none}}
+
+/* Coral is only a touch: the headline word, the small labels and a few dots. */
+.nav-actions .btn.primary,.contact .btn.primary{background:var(--accent);color:var(--accent-ink)}
+.nav-actions .btn.primary:hover{box-shadow:0 10px 22px -10px var(--accent)}
+.contact .btn.primary{background:#F3EADB;color:#0C1C13}
+.stats .stat:nth-child(4n+3){background:#14301F;color:#F3EADB}
+.stats .stat:nth-child(4n+3) span{color:#D5DECF}
+.stats .stat:nth-child(4n+1),.stats .stat:nth-child(4n+3){border:1px solid rgb(243 234 219 / .1)}
+.post-grid .post-card:nth-child(n) .thumb:not(.has-img){background:radial-gradient(circle at 85% 115%,rgb(86 150 112 / .55),transparent 60%),#14301F}
+.post-grid .post-card:nth-child(n) .thumb:not(.has-img) span{color:#F3EADB}
+body::before{background:radial-gradient(circle,rgb(255 127 80 / .12),transparent 68%)}
+body::after{background:radial-gradient(circle,rgb(20 90 55 / .30),transparent 68%)}
+.contact::before{background:radial-gradient(circle,rgb(110 170 130 / .35),transparent 65%)}
+.job::before{background:linear-gradient(#14301F,#4F8A68)}
+.cert{border-left-color:#3F7556}
+.contact .form input:focus,.contact .form textarea:focus{box-shadow:0 0 0 4px rgb(120 180 140 / .55)}
+.contact :focus-visible{outline-color:#F3EADB}
