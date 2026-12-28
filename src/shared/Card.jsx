@@ -1,3 +1,4 @@
+import ToolIcon from './ToolIcon.jsx';
 export const fmt = (d) => new Date(d + 'T00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
 export const catHref = (c) => (c === 'Tools' ? '/tools/' : c === 'Reading' ? '/reading/' : '/insights/?type=' + encodeURIComponent(c));
 export const tagHref = (t) => '/insights/?tag=' + encodeURIComponent(t);
@@ -25,7 +26,7 @@ export function Card({ p, featured }) {
     <article className={'post-card' + (featured ? ' featured' : '')}>
       {p.image
         ? <div className="thumb has-img" aria-hidden="true"><img src={p.image} alt="" loading="lazy" decoding="async" /></div>
-        : <div className="thumb" aria-hidden="true" style={{ '--h': hue(p.category) }}><span>{p.category}</span></div>}
+        : <div className="thumb" aria-hidden="true" style={{ '--h': hue(p.category) }}>{p.kind === 'tool' ? <ToolIcon slug={p.slug} /> : <span>{p.category}</span>}</div>}
       <div className="body">
         <p className="meta">
           <a className="cat" href={catHref(p.category)}>{p.category}</a> · <time dateTime={p.date}>{fmt(p.date)}</time>{p.source ? ' · ' + p.source : ''}

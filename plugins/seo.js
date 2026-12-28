@@ -130,13 +130,14 @@ export function robotsTxt() {
 }
 
 export function sitemapXml(posts, tools) {
+  const reading = posts.some((p) => p.category === 'Reading');
   const latest = [...posts.map((p) => p.date), ...tools.map((t) => t.date)].sort().pop();
   const urls = [
     ['/', latest, '1.0'],
     ['/about/', null, '0.9'],
     ['/tools/', tools.map((t) => t.date).sort().pop(), '0.8'],
     ['/insights/', posts.map((p) => p.date).sort().pop(), '0.8'],
-    ['/reading/', null, '0.5'],
+    ...(reading ? [['/reading/', null, '0.5']] : []),
     ['/contact/', null, '0.5'],
     ['/privacy/', null, '0.2'],
     ...tools.map((t) => ['/tools/' + t.slug + '/', t.date, '0.7']),

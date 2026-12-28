@@ -3,19 +3,19 @@ import { mount } from '../../shared/mount.jsx';
 import Layout from '../../shared/Layout.jsx';
 import Breadcrumbs from '../../shared/Breadcrumbs.jsx';
 import { hue, fmt } from '../../shared/Card.jsx';
+import ToolIcon from '../../shared/ToolIcon.jsx';
 import { items } from 'virtual:site-content';
 
 const tools = items.filter((p) => p.category === 'Tools');
-const GLYPH = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" /></svg>;
 const SEARCH = <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>;
 
 function Tools() {
   const [q, setQ] = useState('');
   const [tag, setTag] = useState('');
-  const tags = [...new Set(tools.flatMap((t) => t.tags))].sort();
+  const groups = ['Integration', 'Reference', 'Design', 'Dates & schedules', 'Other'].filter((g) => tools.some((t) => t.group === g));
   const shown = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return tools.filter((t) => (!tag || t.tags.includes(tag)) && words.every((w) => (t.title + ' ' + t.summary + ' ' + t.tags.join(' ')).toLowerCase().includes(w)));
+    return tools.filter((t) => (!tag || t.group === tag) && words.every((w) => (t.title + ' ' + t.summary + ' ' + t.tags.join(' ')).toLowerCase().includes(w)));
   }, [q, tag]);
 
   return (
@@ -36,9 +36,9 @@ function Tools() {
                 <input id="tq" type="search" placeholder="Search tools…" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} />
               </div>
             </form>
-            <ul className="pills" aria-label="Filter by tag">
+            <ul className="pills" aria-label="Filter by type">
               <li><button type="button" aria-pressed={!tag} onClick={() => setTag('')}>All</button></li>
-              {tags.map((t) => <li key={t}><button type="button" aria-pressed={tag === t} onClick={() => setTag(t)}>{t}</button></li>)}
+              {groups.map((t) => <li key={t}><button type="button" aria-pressed={tag === t} onClick={() => setTag(t)}>{t}</button></li>)}
             </ul>
           </div>
         )}
@@ -46,7 +46,7 @@ function Tools() {
         <ul className="tool-grid">
           {shown.map((t) => (
             <li key={t.id} className="tool-card" style={{ '--h': hue(t.category) }}>
-              <div className="tool-icon" aria-hidden="true">{GLYPH}</div>
+              <div className="tool-icon" aria-hidden="true"><ToolIcon slug={t.slug} /></div>
               <h2><a href={t.href}>{t.title}</a></h2>
               <p className="summary">{t.summary}</p>
               <ul className="chips">{t.tags.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -63,7 +63,7 @@ function Tools() {
             <div className="tool-foot"><a className="btn ghost" href="/contact/">Suggest a tool</a></div>
           </li>
         </ul>
-        {!shown.length && <p className="empty">No tools match. Try a different word or tag.</p>}
+        {!shown.length && <p className="empty">No tools match. Try a different word or filter.</p>}
       </div>
     </Layout>
   );

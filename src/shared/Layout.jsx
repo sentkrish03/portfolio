@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import './site.css';
+import { items } from 'virtual:site-content';
 import Consent, { openConsent } from './Consent.jsx';
 
+// Only kinds of insight that have something in them are offered; with just one there is no submenu.
+const KINDS = ['News', 'Articles', 'Resources'].filter((k) => items.some((p) => p.kind === 'post' && p.category === k));
 const NAV = [
   ['home', 'Home', '/'],
   ['about', 'About', '/about/'],
   ['tools', 'Tools', '/tools/'],
-  ['insights', 'Insights', '/insights/', [
-    ['All insights', '/insights/'],
-    ['News', '/insights/?type=News'],
-    ['Articles', '/insights/?type=Articles'],
-    ['Resources', '/insights/?type=Resources'],
-  ]],
+  ['insights', 'Insights', '/insights/', KINDS.length > 1
+    ? [['All insights', '/insights/'], ...KINDS.map((k) => [k, '/insights/?type=' + k])]
+    : undefined],
 ];
 
 const SUN = <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>;

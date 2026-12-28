@@ -45,7 +45,7 @@ export function toItems(posts, tools) {
     })),
     ...tools.map((t) => ({
       id: 'tool-' + t.slug, kind: 'tool', title: t.title, date: t.date, category: 'Tools', summary: t.summary,
-      tags: t.tags || [], source: '', image: '', href: '/tools/' + t.slug + '/', external: false,
+      tags: t.tags || [], group: t.group || 'Other', slug: t.slug, source: '', image: '', href: '/tools/' + t.slug + '/', external: false,
     })),
   ];
   return items.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));

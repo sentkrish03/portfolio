@@ -5,7 +5,7 @@ import { Card, hashtag } from './Card.jsx';
 import { items } from 'virtual:site-content';
 
 const POSTS = items.filter((p) => p.kind === 'post');
-const TYPES = ['News', 'Articles', 'Resources'];          // always shown, in this order
+const TYPES = ['News', 'Articles', 'Resources'];          // shown in this order, once they have posts
 const PAGE = 9;
 const SEARCH = <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>;
 
@@ -17,7 +17,7 @@ export default function Insights({ current = 'insights', category, eyebrow = 'In
   const [topic, setTopic] = useState('');
   const [page, setPage] = useState(1);
 
-  const types = [...TYPES];
+  const types = TYPES.filter((t) => POSTS.some((p) => p.category === t));
   POSTS.forEach((p) => { if (!types.includes(p.category)) types.push(p.category); });
   const topics = [...new Set(POSTS.flatMap((p) => p.tags))].sort((a, b) => a.localeCompare(b));
   // ?tag=jde finds the tag whatever its capitals.
@@ -51,11 +51,11 @@ export default function Insights({ current = 'insights', category, eyebrow = 'In
       <div className="wrap page-head">
         <div className="eyebrow">{eyebrow}</div>
         <h1>{title}</h1>
-        <p>{intro || 'News, articles and resources on JD Edwards, ERP integration and enterprise architecture.'}</p>
+        <p>{intro || 'Notes on JD Edwards, ERP integration and enterprise architecture.'}</p>
       </div>
 
       <div className="wrap insights">
-        {!category && (
+        {!category && types.length > 1 && (
           <div role="group" aria-label="Content type" className="tabs">
             <button type="button" aria-pressed={!type} onClick={() => setType('')}>All <span className="n">{count()}</span></button>
             {types.map((t) => <button key={t} type="button" aria-pressed={type === t} onClick={() => setType(t)}>{t} <span className="n">{count(t)}</span></button>)}

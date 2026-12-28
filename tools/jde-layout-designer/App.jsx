@@ -865,6 +865,7 @@ export default function App() {
   return (
     <ToolPage wide title="JDE Form & Report Layout Designer"
       intro="Draw JD Edwards forms and reports, then export a picture.">
+      <p className="small-screen-note">This designer works best on a larger screen, such as a laptop or desktop.</p>
       <section className={`card dz-window${maxed ? ' dz-max' : ''}`} aria-labelledby="h-dz">
         <h2 id="h-dz" className="dz-sr">Designer</h2>
 

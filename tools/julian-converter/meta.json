@@ -1,6 +1,7 @@
 {
   "title": "JDE Julian Date Converter & Date Tools",
   "summary": "Convert JD Edwards Julian dates (CYYDDD) to calendar dates and back, see today's Julian date, count days between dates and add days, with Excel and SQL formulas you can copy.",
+  "group": "Dates & schedules",
   "tags": ["JDE", "Dates", "Utility"],
   "date": "2026-01-05"
 }

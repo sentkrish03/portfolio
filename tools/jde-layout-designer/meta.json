@@ -1,6 +1,7 @@
 {
   "title": "JDE Form & Report Layout Designer",
   "summary": "Draw JD Edwards forms and reports, then export a picture.",
+  "group": "Design",
   "tags": ["JDE", "EnterpriseOne", "Design", "Reports"],
   "date": "2026-02-02"
 }

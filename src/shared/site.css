@@ -585,3 +585,15 @@ body::after{background:radial-gradient(circle,rgb(20 90 55 / .30),transparent 68
 .linklike:hover{color:var(--accent);text-decoration:underline}
 .contact .form .note{font-size:.85rem}
 .contact .form .note a{color:#F3EADB}
+
+/* Tool cards on the home page. */
+.post-card .thumb svg{width:44px;height:44px;color:#F3EADB}
+.small-screen-note{display:none;margin:0;padding:12px 16px;border-radius:14px;background:var(--accent-soft);font-size:.9rem}
+@media (max-width:760px){
+  .small-screen-note{display:block}
+  /* A long page title stays on the breadcrumb's one line. */
+  .crumbs ol{flex-wrap:nowrap}
+  .crumbs li{flex:none}
+  .crumbs li:last-child{flex:0 1 auto;min-width:0}
+  .crumbs [aria-current="page"]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}

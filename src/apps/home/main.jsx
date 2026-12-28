@@ -51,7 +51,6 @@ mount(
           <div className="cta">
             <a className="btn primary" href="/tools/">See my tools</a>
             <a className="btn ghost" href="/about/">About me</a>
-            <a className="btn ghost" href="/contact/">Get in touch</a>
           </div>
         </div>
         {ART}
