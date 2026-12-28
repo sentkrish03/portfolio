@@ -5,7 +5,7 @@ category: Articles
 summary: "How I built a site for exam practice and story-based language lessons with React and Firebase."
 image: "/images/posts/learn-home.jpg"
 tags: ["Case study", "React", "Firebase", "PMP"]
-draft: true
+draft: false
 ---
 
 [Sentkrish Learn](https://learn.sentkrish.com) is a free site I built for two kinds of learning: preparing for professional exams, and picking up a language through small stories.
