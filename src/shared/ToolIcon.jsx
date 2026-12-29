@@ -1,5 +1,6 @@
 // A line icon for each tool; a new tool without one gets the wrench.
 const PATHS = {
+  'sentkrish-learn': 'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6',
   'jde-layout-designer': 'M4 4h16v16H4zM4 9h16M10 9v11',
   'jde-architecture-explorer': 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',
   'jde-api-reference': 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',

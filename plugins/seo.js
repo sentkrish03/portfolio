@@ -140,7 +140,7 @@ export function sitemapXml(posts, tools) {
     ...(reading ? [['/reading/', null, '0.5']] : []),
     ['/contact/', null, '0.5'],
     ['/privacy/', null, '0.2'],
-    ...tools.map((t) => ['/tools/' + t.slug + '/', t.date, '0.7']),
+    ...tools.filter((t) => !t.link).map((t) => ['/tools/' + t.slug + '/', t.date, '0.7']),
     ...posts.filter((p) => p.body).map((p) => ['/insights/' + p.slug + '/', p.date, '0.7']),
   ];
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

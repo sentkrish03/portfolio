@@ -12,7 +12,7 @@ const SEARCH = <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="1
 function Tools() {
   const [q, setQ] = useState('');
   const [tag, setTag] = useState('');
-  const groups = ['Integration', 'Reference', 'Design', 'Dates & schedules', 'Other'].filter((g) => tools.some((t) => t.group === g));
+  const groups = ['Integration', 'Reference', 'Design', 'Dates & schedules', 'Learning', 'Other'].filter((g) => tools.some((t) => t.group === g));
   const shown = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return tools.filter((t) => (!tag || t.group === tag) && words.every((w) => (t.title + ' ' + t.summary + ' ' + t.tags.join(' ')).toLowerCase().includes(w)));
@@ -24,7 +24,7 @@ function Tools() {
       <div className="wrap page-head">
         <div className="eyebrow">Tools</div>
         <h1>Tools I've built</h1>
-        <p>Small, free utilities for JD Edwards and ERP work. They run in your browser, so nothing you type leaves your device.</p>
+        <p>Free tools I've built. The JD Edwards and ERP utilities run in your browser, so nothing you type into them leaves your device.</p>
       </div>
       <div className="wrap tools-page">
         {tools.length > 1 && (
@@ -47,12 +47,12 @@ function Tools() {
           {shown.map((t) => (
             <li key={t.id} className="tool-card" style={{ '--h': hue(t.category) }}>
               <div className="tool-icon" aria-hidden="true"><ToolIcon slug={t.slug} /></div>
-              <h2><a href={t.href}>{t.title}</a></h2>
+              <h2><a href={t.href} {...(t.external ? { target: '_blank', rel: 'noopener' } : {})}>{t.title}{t.external && <span className="sr-only"> (opens in a new tab)</span>}</a></h2>
               <p className="summary">{t.summary}</p>
               <ul className="chips">{t.tags.map((x) => <li key={x}>{x}</li>)}</ul>
               <div className="tool-foot">
                 <span className="muted">Added {fmt(t.date)}</span>
-                <a className="btn primary" href={t.href}>Open tool <span aria-hidden="true">→</span></a>
+                <a className="btn primary" href={t.href} {...(t.external ? { target: '_blank', rel: 'noopener' } : {})}>Open tool <span aria-hidden="true">→</span></a>
               </div>
             </li>
           ))}
