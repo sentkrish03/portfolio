@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { track } from '../../shared/Consent.jsx';
 import { mount } from '../../shared/mount.jsx';
 import Breadcrumbs from '../../shared/Breadcrumbs.jsx';
 import Layout from '../../shared/Layout.jsx';
@@ -17,7 +18,7 @@ function Contact() {
       try {
         const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
         const data = await res.json();
-        if (res.ok && data.success) { form.reset(); statusEl.className = 'status ok'; statusEl.textContent = "Thanks! Your message was sent. I'll reply soon."; }
+        if (res.ok && data.success) { track('generate_lead', { form: 'contact' }); form.reset(); statusEl.className = 'status ok'; statusEl.textContent = "Thanks! Your message was sent. I'll reply soon."; }
         else throw new Error(data.message || 'Failed');
       } catch (err) { statusEl.className = 'status err'; statusEl.textContent = 'Sorry, something went wrong. Please try again in a moment.'; }
       btn.disabled = false;

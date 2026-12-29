@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { track } from '../../src/shared/Consent.jsx';
 import Layout from '../../src/shared/Layout.jsx';
 import Breadcrumbs from '../../src/shared/Breadcrumbs.jsx';
 import './tool.css';
 
 // Common frame for every tool: breadcrumb (Home > Tools > this tool), title and intro.
 export default function ToolPage({ title, intro, wide, copy, align, children }) {
+  // Counted once a visit, the first time someone does something with the tool.
+  const used = useRef(false);
+  const use = () => { if (used.current || !window.gtag) return; used.current = true; track('tool_use', { tool: title }); };
   return (
     <Layout current="tools" copy={copy}>
       <div className="wrap"><Breadcrumbs trail={[['Home', '/'], ['Tools', '/tools/'], [title]]} /></div>
@@ -13,7 +17,7 @@ export default function ToolPage({ title, intro, wide, copy, align, children }) 
           <h1>{title}</h1>
           <p>{intro}</p>
         </div>
-        <div className="stack">{children}</div>
+        <div className="stack" onClickCapture={use} onChangeCapture={use}>{children}</div>
       </div>
     </Layout>
   );
