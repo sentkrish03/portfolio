@@ -33,7 +33,7 @@ export function connectionsOf(id) {
 }
 
 export function MapView({ onOpenGuide }) {
-  const [sel, setSel] = useState('html');
+  const [sel, setSel] = useState(null);
   const [scn, setScn] = useState(null);
   const [step, setStep] = useState(null);
   const [playing, setPlaying] = useState(false);
@@ -126,18 +126,6 @@ export function MapView({ onOpenGuide }) {
     <section className="card" aria-labelledby="h-map">
       <h2 id="h-map" className="sr-only">Interactive connection map</h2>
       <p className="note">Select a component to see its connections, or pick a scenario to follow a request.</p>
-
-      <div className="scn-pick" role="group" aria-label="Scenario">
-        <span className="arch-ctl-label">Follow a request</span>
-        <div className="scn-list">
-          <button type="button" aria-pressed={!scn} onClick={() => chooseScn('')}>Explore freely</button>
-          {SCENARIOS.map((s) => (
-            <button key={s.id} type="button" id={'scn-' + s.id} aria-pressed={scn === s.id} onClick={() => chooseScn(s.id)}>
-              {s.title}<small>{s.steps.length}<span className="sr-only"> steps</span></small>
-            </button>
-          ))}
-        </div>
-      </div>
 
       <div className="map-layout" ref={layoutRef} style={{ '--side': sidePct }}>
         <div className="map-main">
@@ -243,27 +231,9 @@ export function MapView({ onOpenGuide }) {
           onPointerDown={(ev) => ev.currentTarget.setPointerCapture(ev.pointerId)}
           onPointerMove={dragMove} onKeyDown={dragKey} onDoubleClick={() => setSidePct(30)} title="Drag to resize. Double-click to reset." />
         <aside className="map-side" aria-label="Details" aria-live="polite">
-          {scenario ? (
+          {sel && !scenario ? (
             <>
-              <p className="eyebrow">Scenario</p>
-              <h3 id="h-scn">{scenario.title}</h3>
-              <div className="seg">
-                <button type="button" id="scn-play" onClick={play}>{playing ? 'Pause' : 'Play'}</button>
-                <button type="button" id="scn-prev" disabled={step === null || step === 0} onClick={() => { setPlaying(false); setStep((s) => Math.max(0, s - 1)); }}>Previous</button>
-                <button type="button" id="scn-next" disabled={step === scenario.steps.length - 1} onClick={() => { setPlaying(false); setStep((s) => (s === null ? 0 : s + 1)); }}>Next</button>
-                <button type="button" id="scn-all" aria-pressed={step === null} onClick={() => { setPlaying(false); setStep(null); }}>All steps</button>
-              </div>
-              <ol className="arch-flow">
-                {scenario.steps.map(([a, b, t], i) => (
-                  <li key={i} className={step === i ? 'cur' : ''}>
-                    <span className="arch-step" aria-hidden="true">{i + 1}</span>
-                    <div><strong>{byId[a].label} → {byId[b].label}</strong><br />{t}</div>
-                  </li>
-                ))}
-              </ol>
-            </>
-          ) : sel ? (
-            <>
+              <button type="button" className="linkbtn scn-back" onClick={() => setSel(null)}>‹ All scenarios</button>
               <p className="eyebrow">{comp ? NEED[comp.need] + ' · ' + comp.group : 'Outside EnterpriseOne'}</p>
               <h3 id="h-node">{byId[sel].label}</h3>
               {comp ? <p>{comp.summary[0]}</p> : <p>Other applications, mobile apps, devices and partners. They reach EnterpriseOne through the integration components and receive events from it.</p>}
@@ -282,7 +252,37 @@ export function MapView({ onOpenGuide }) {
               {comp && <button type="button" id="open-guide" onClick={() => onOpenGuide(comp.id)}>Read the full write-up</button>}
             </>
           ) : (
-            <p className="note">Select a component on the map to see its connections, or choose a scenario above.</p>
+            <>
+              <h3 id="h-scn">Follow a request</h3>
+              <p className="note">Open a scenario to trace it step by step, or select a component on the map.</p>
+              <ul className="scn-list">
+                {SCENARIOS.map((s) => (
+                  <li key={s.id} className={scn === s.id ? 'open' : ''}>
+                    <button type="button" id={'scn-' + s.id} className="scn-head" aria-expanded={scn === s.id} onClick={() => chooseScn(scn === s.id ? '' : s.id)}>
+                      <span>{s.title}</span><small>{s.steps.length} steps</small>
+                    </button>
+                    {scn === s.id && (
+                      <div className="scn-body">
+                  <div className="seg">
+                    <button type="button" id="scn-play" onClick={play}>{playing ? 'Pause' : 'Play'}</button>
+                    <button type="button" id="scn-prev" disabled={step === null || step === 0} onClick={() => { setPlaying(false); setStep((s) => Math.max(0, s - 1)); }}>Previous</button>
+                    <button type="button" id="scn-next" disabled={step === scenario.steps.length - 1} onClick={() => { setPlaying(false); setStep((s) => (s === null ? 0 : s + 1)); }}>Next</button>
+                    <button type="button" id="scn-all" aria-pressed={step === null} onClick={() => { setPlaying(false); setStep(null); }}>All steps</button>
+                  </div>
+                  <ol className="arch-flow">
+                    {scenario.steps.map(([a, b, t], i) => (
+                      <li key={i} className={step === i ? 'cur' : ''}>
+                        <span className="arch-step" aria-hidden="true">{i + 1}</span>
+                        <div><strong>{byId[a].label} → {byId[b].label}</strong><br />{t}</div>
+                      </li>
+                    ))}
+                  </ol>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </aside>
       </div>

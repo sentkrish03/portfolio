@@ -695,13 +695,17 @@ button.dz-rtab:hover{color:var(--ink)}
   .arch-app .map-side{max-height:none}
 }
 
-/* Scenarios as visible choices, and the line key as part of the map */
-.arch-app .scn-list{display:flex;flex-wrap:wrap;gap:6px}
-.scn-list button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 6px 0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.85rem;font-weight:600;text-align:left;cursor:pointer}
-.scn-list button:first-child{padding-right:12px}
-.scn-list button:hover{border-color:var(--accent)}
-.scn-list button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.scn-list small{display:grid;place-items:center;min-width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--ink);font-size:.72rem}
+/* Scenarios as a list beside the map, and the line key as part of the map */
+.map-side .scn-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.scn-list>li{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.scn-list>li.open{border-color:var(--accent)}
+.stack .map-side .scn-head{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.scn-head::after{content:"▸";color:var(--muted)}
+.open>.scn-head::after{content:"▾"}
+.scn-head span{flex:1}
+.scn-head small{color:var(--muted);font-weight:500;white-space:nowrap}
+.scn-body{padding:0 8px 8px}
+.scn-back{display:inline-block;margin-bottom:8px;font-size:.82rem}
 .map-key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--surface-2)}
 .map-key .arch-legend{gap:2px}
 .arch-app .map-key .arch-kind{border-color:transparent;background:transparent}
@@ -710,6 +714,4 @@ button.dz-rtab:hover{color:var(--ink)}
 .arch-app .map-tools label.map-check{height:36px;margin:0;font-size:.82rem}
 .map-key+.arch-map-wrap{border-radius:0 0 12px 12px}
 @media (max-width:600px){
-  .arch-app .scn-list{display:grid;grid-template-columns:1fr 1fr}
-  .scn-list button{justify-content:space-between;line-height:1.25;padding-block:4px}
 }
