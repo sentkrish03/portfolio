@@ -124,8 +124,8 @@ export function MapView({ onOpenGuide }) {
 
   return (
     <section className="card" aria-labelledby="h-map">
-      <h2 id="h-map">Interactive connection map</h2>
-      <p className="note">The map starts with the core components. Select one to see what it is connected to, or pick a scenario to follow a request through the system. Line styles differ by type as well as colour, and the connections are also listed as text beside the map.</p>
+      <h2 id="h-map" className="sr-only">Interactive connection map</h2>
+      <p className="note">Select a component to see its connections, or pick a scenario to follow a request.</p>
 
       <div className="arch-controls">
         <div className="map-row">
@@ -168,7 +168,7 @@ export function MapView({ onOpenGuide }) {
       <div className="map-layout" ref={layoutRef} style={{ '--side': sidePct }}>
         <div className="map-main">
           <div className="arch-scroll arch-map-wrap" ref={wrapRef} style={mapH ? { height: mapH } : undefined} tabIndex={0} role="region" aria-label="Connection map, scrolls when zoomed in">
-            <svg className="arch-map" style={{ width: zoom * 100 + '%' }} viewBox="0 0 1000 590" role="group" aria-label="Map of JD Edwards EnterpriseOne components and how they connect">
+            <svg className={'arch-map' + (zoom === 1 ? ' fit' : '')} style={{ width: zoom * 100 + '%' }} viewBox="0 0 1000 590" role="group" aria-label="Map of JD Edwards EnterpriseOne components and how they connect">
               <defs>
                 {KINDS.map(([k]) => (
                   <marker key={k} id={'ah-' + k} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">

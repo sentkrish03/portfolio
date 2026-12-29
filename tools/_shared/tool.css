@@ -658,3 +658,39 @@ button.dz-rtab:hover{color:var(--ink)}
 .dz-grip:active{cursor:grabbing}
 .dz-tr.drag{opacity:.45}
 .dz-tr.over{box-shadow:inset 0 3px 0 var(--accent)}
+
+/* Architecture explorer: tabs that stay in reach, and full screen for the explorer alone */
+.arch-app{display:grid;gap:14px;min-width:0}
+.arch-app>*{min-width:0}
+.arch-bar{position:sticky;top:var(--arch-top,calc(var(--header-h,0px) + 14px));z-index:5;display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.arch-bar .arch-tabs{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.arch-tabs button{white-space:nowrap;flex:none;border-color:transparent;background:transparent}
+.arch-fullbtn{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.arch-fullbtn:hover{border-color:var(--accent)}
+.arch-fullbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arch-app .arch-controls{margin:0}
+.arch-full{position:fixed;inset:0;z-index:100;align-content:start;overflow:auto;padding:12px max(12px,env(safe-area-inset-right)) 24px max(12px,env(safe-area-inset-left));background:var(--bg);--arch-top:0px}
+.arch-full .arch-map.fit{max-height:calc(100vh - 340px);min-height:320px}
+.arch-locked{overflow:hidden}
+.arch-locked .tool-page,.arch-locked main{transform:none!important;filter:none!important;animation:none!important}
+/* one compact control strip, so the map shows sooner */
+.arch-app .card{gap:10px}
+.arch-app .arch-controls{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end}
+.arch-app .arch-ctl-label{font-size:.72rem;margin-bottom:2px}
+.arch-app .arch-kind{font-size:.78rem;padding:.2rem .5rem}
+.arch-app .map-row{gap:10px;flex-wrap:wrap}
+.arch-app .map-check{margin-top:0}
+.arch-app .arch-zoom{margin:0;gap:6px}
+.arch-app .seg.arch-zoom button{min-height:36px;padding:0 12px;font-size:.85rem}
+.arch-app .arch-zoom .muted{font-size:.82rem}
+.arch-app .map-side{max-height:min(640px,calc(100vh - 160px))}
+.arch-full .map-side{max-height:calc(100vh - 290px);min-height:320px}
+.arch-full .arch-map.fit{max-height:calc(100vh - 290px)}
+@media (max-width:600px){
+  .arch-fullbtn{font-size:0;gap:0;padding:0 12px}
+  /* every view in sight on a phone */
+  .arch-bar{position:static;align-items:flex-start}
+  .arch-bar .arch-tabs{flex-wrap:wrap;gap:4px}
+  .arch-tabs button{min-height:36px;padding:0 10px;font-size:.85rem}
+  .arch-app .map-side{max-height:none}
+}

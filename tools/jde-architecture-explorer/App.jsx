@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ToolPage, { CopyBtn } from '../_shared/ToolPage.jsx';
 import { LAYERS, MVC, FLOW, SERVERS, BIG, SIDES } from './arch.js';
 import { COMPONENTS, GROUP_ORDER, INTRO, OS } from './components.js';
@@ -295,13 +295,43 @@ export default function App() {
   const [view, setView] = useState('map');
   const [focus, setFocus] = useState(null);
   const openGuide = (id) => { setFocus(id); setView('guide'); };
+  // Full screen is for the explorer alone. Where the browser can't do that (iPhone), it covers the page instead.
+  const app = useRef(null);
+  const [full, setFull] = useState(false);
+  const toggleFull = () => {
+    if (!full) app.current.requestFullscreen?.().catch(() => {});
+    else if (document.fullscreenElement) document.exitFullscreen();
+    setFull(!full);
+  };
+  useEffect(() => {
+    if (!full) return undefined;
+    const left = () => { if (!document.fullscreenElement) setFull(false); };
+    const key = (e) => { if (e.key === 'Escape') setFull(false); };
+    document.addEventListener('fullscreenchange', left);
+    document.addEventListener('keydown', key);
+    document.documentElement.classList.add('arch-locked');
+    return () => {
+      document.removeEventListener('fullscreenchange', left);
+      document.removeEventListener('keydown', key);
+      document.documentElement.classList.remove('arch-locked');
+    };
+  }, [full]);
   return (
     <ToolPage wide align="left" title="JDE Architecture Explorer"
-      intro="How JD Edwards EnterpriseOne is put together. Start with the interactive connection map, then read the layers, MVC architecture, servers and the component by component guide, each with a diagram of what it connects to. It follows the structure of Oracle's public System Overview Guide, described in my own words. A general overview to orient yourself, not a substitute for the documentation for your release.">
-      <div className="seg" role="group" aria-label="View">
-        {VIEWS.map(([k, l]) => <button key={k} type="button" id={'view-' + k} aria-pressed={view === k} onClick={() => setView(k)}>{l}</button>)}
+      intro="How JD Edwards EnterpriseOne is put together. Pick a view, then select anything to learn more.">
+      <div className={'arch-app' + (full ? ' arch-full' : '')} ref={app}>
+        <div className="arch-bar">
+          <div className="seg arch-tabs" role="group" aria-label="View">
+            {VIEWS.map(([k, l]) => <button key={k} type="button" id={'view-' + k} aria-pressed={view === k} onClick={() => setView(k)}>{l}</button>)}
+          </div>
+          <button type="button" id="arch-full" className="arch-fullbtn" aria-pressed={full} onClick={toggleFull}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={full ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'} /></svg>
+            {full ? 'Exit full screen' : 'Full screen'}
+          </button>
+        </div>
+        {view === 'map' ? <MapView onOpenGuide={openGuide} /> : view === 'guide' ? <Guide focus={focus} onFocus={setFocus} /> : view === 'matrix' ? <Matrix /> : view === 'big' ? <Big /> : view === 'layers' ? <Layers /> : view === 'flow' ? <Mvc /> : <Servers />}
       </div>
-      {view === 'map' ? <MapView onOpenGuide={openGuide} /> : view === 'guide' ? <Guide focus={focus} onFocus={setFocus} /> : view === 'matrix' ? <Matrix /> : view === 'big' ? <Big /> : view === 'layers' ? <Layers /> : view === 'flow' ? <Mvc /> : <Servers />}
+      <p className="note">It follows the structure of Oracle's public System Overview Guide, described in my own words. A general overview to orient yourself, not a substitute for the documentation for your release.</p>
     </ToolPage>
   );
 }
