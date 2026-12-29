@@ -694,3 +694,22 @@ button.dz-rtab:hover{color:var(--ink)}
   .arch-tabs button{min-height:36px;padding:0 10px;font-size:.85rem}
   .arch-app .map-side{max-height:none}
 }
+
+/* Scenarios as visible choices, and the line key as part of the map */
+.arch-app .scn-list{display:flex;flex-wrap:wrap;gap:6px}
+.scn-list button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 6px 0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.85rem;font-weight:600;text-align:left;cursor:pointer}
+.scn-list button:first-child{padding-right:12px}
+.scn-list button:hover{border-color:var(--accent)}
+.scn-list button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.scn-list small{display:grid;place-items:center;min-width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--ink);font-size:.72rem}
+.map-key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--surface-2)}
+.map-key .arch-legend{gap:2px}
+.arch-app .map-key .arch-kind{border-color:transparent;background:transparent}
+.arch-app .map-key .arch-kind:hover{border-color:var(--line)}
+.map-tools{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.arch-app .map-tools label.map-check{height:36px;margin:0;font-size:.82rem}
+.map-key+.arch-map-wrap{border-radius:0 0 12px 12px}
+@media (max-width:600px){
+  .arch-app .scn-list{display:grid;grid-template-columns:1fr 1fr}
+  .scn-list button{justify-content:space-between;line-height:1.25;padding-block:4px}
+}

@@ -127,46 +127,46 @@ export function MapView({ onOpenGuide }) {
       <h2 id="h-map" className="sr-only">Interactive connection map</h2>
       <p className="note">Select a component to see its connections, or pick a scenario to follow a request.</p>
 
-      <div className="arch-controls">
-        <div className="map-row">
-          <label className="map-select">
-            <span className="arch-ctl-label">Scenario</span>
-            <select id="scn-select" value={scn || ''} onChange={(e) => chooseScn(e.target.value)}>
-              <option value="">None, explore components</option>
-              {SCENARIOS.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
-            </select>
-          </label>
-          <div>
-            <span className="arch-ctl-label">Components</span>
-            <label className="map-check">
-              <input type="checkbox" id="opt-toggle" checked={showOpt} onChange={(e) => setShowOpt(e.target.checked)} />
-              Show optional components
-            </label>
-          </div>
-        </div>
-        <div role="group" aria-label="Connection types to show">
-          <span className="arch-ctl-label">Connection types</span>
-          <ul className="arch-legend">
-            {KINDS.map(([k, l]) => (
-              <li key={k}>
-                <button type="button" id={'kind-' + k} className={'arch-kind k-' + k} aria-pressed={!off.includes(k)} onClick={() => toggleKind(k)}>
-                  <svg width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5" className={'arch-line k-' + k} /></svg>
-                  {l}
-                </button>
-              </li>
-            ))}
-          </ul>
+      <div className="scn-pick" role="group" aria-label="Scenario">
+        <span className="arch-ctl-label">Follow a request</span>
+        <div className="scn-list">
+          <button type="button" aria-pressed={!scn} onClick={() => chooseScn('')}>Explore freely</button>
+          {SCENARIOS.map((s) => (
+            <button key={s.id} type="button" id={'scn-' + s.id} aria-pressed={scn === s.id} onClick={() => chooseScn(s.id)}>
+              {s.title}<small>{s.steps.length}<span className="sr-only"> steps</span></small>
+            </button>
+          ))}
         </div>
       </div>
 
-        <div className="seg arch-zoom" role="group" aria-label="Map size">
-          <button type="button" id="zoom-out" onClick={zout} disabled={zoom <= 0.5} aria-label="Zoom out">−</button>
-          <button type="button" id="zoom-fit" onClick={() => setZoom(1)} aria-pressed={zoom === 1}>Fit to width</button>
-          <button type="button" id="zoom-in" onClick={zin} disabled={zoom >= 2.5} aria-label="Zoom in">+</button>
-          <span className="muted" role="status" aria-live="polite">{Math.round(zoom * 100)}% · {shownCount} of {NODES.length} components shown</span>
-        </div>
       <div className="map-layout" ref={layoutRef} style={{ '--side': sidePct }}>
         <div className="map-main">
+          <div className="map-key">
+            <div role="group" aria-label="Connection types to show">
+              <ul className="arch-legend">
+                {KINDS.map(([k, l]) => (
+                  <li key={k}>
+                    <button type="button" id={'kind-' + k} className={'arch-kind k-' + k} aria-pressed={!off.includes(k)} onClick={() => toggleKind(k)} title={(off.includes(k) ? 'Show ' : 'Hide ') + l + ' lines'}>
+                      <svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" className={'arch-line k-' + k} /></svg>
+                      {l}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="map-tools">
+              <label className="map-check">
+                <input type="checkbox" id="opt-toggle" checked={showOpt} onChange={(e) => setShowOpt(e.target.checked)} />
+                Optional components
+              </label>
+              <div className="seg arch-zoom" role="group" aria-label="Map size">
+                <button type="button" id="zoom-out" onClick={zout} disabled={zoom <= 0.5} aria-label="Zoom out">−</button>
+                <button type="button" id="zoom-fit" onClick={() => setZoom(1)} aria-pressed={zoom === 1}>Fit</button>
+                <button type="button" id="zoom-in" onClick={zin} disabled={zoom >= 2.5} aria-label="Zoom in">+</button>
+                <span className="muted" role="status" aria-live="polite">{Math.round(zoom * 100)}% · {shownCount} of {NODES.length} shown</span>
+              </div>
+            </div>
+          </div>
           <div className="arch-scroll arch-map-wrap" ref={wrapRef} style={mapH ? { height: mapH } : undefined} tabIndex={0} role="region" aria-label="Connection map, scrolls when zoomed in">
             <svg className={'arch-map' + (zoom === 1 ? ' fit' : '')} style={{ width: zoom * 100 + '%' }} viewBox="0 0 1000 590" role="group" aria-label="Map of JD Edwards EnterpriseOne components and how they connect">
               <defs>
