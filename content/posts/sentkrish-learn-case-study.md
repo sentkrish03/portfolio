@@ -35,8 +35,6 @@ The language courses avoid drills for their own sake. In Tamil, you help run a c
 - **Hosting:** Cloudflare Pages.
 - **Quality:** automated tests run on the code.
 
-I built it with help from an AI coding assistant.
-
 # Design choices
 
 - Suitable for all ages, with a simple, uncluttered layout.
