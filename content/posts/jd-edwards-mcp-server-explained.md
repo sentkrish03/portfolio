@@ -4,7 +4,7 @@ date: 2026-12-23
 category: Articles
 summary: "What an MCP server is, what Oracle has said about one for JD Edwards, and how it could answer a customer's delivery question. Written for JDE developers and business analysts."
 image: "/images/posts/jde-mcp-server.svg"
-tags: ["JDE", "MCP", "AI", "Orchestrator", "Release 27"]
+tags: ["JDE", "MCP"]
 draft: false
 ---
 

@@ -213,14 +213,6 @@ section[id] h2{font-size:clamp(1.7rem,1.1rem + 2.4vw,2.7rem);margin:8px 0 clamp(
 .post-card h2 a{text-decoration:none}
 .post-card:hover h2 a{color:var(--accent)}
 .post-card .summary{color:var(--muted);font-size:.96rem;flex:1}
-.post-card.featured{grid-column:1/-1}
-@container main (min-width:660px){
-  .post-card.featured{flex-direction:row}
-  .post-card.featured .thumb{flex:0 0 36%;min-height:100%;border-bottom:0;border-right:1px solid var(--line)}
-  .post-card.featured .body{padding:clamp(22px,3vw,36px);justify-content:center}
-  .post-card.featured h2{font-size:clamp(1.6rem,1.1rem + 1.4vw,2.2rem)}
-  .post-card.featured .summary{flex:0 0 auto;font-size:1.05rem}
-}
 .empty{color:var(--muted);padding:24px 0}
 .sidebar{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
 @media (min-width:1080px){.sidebar{grid-template-columns:1fr}}
@@ -257,7 +249,6 @@ section[id] h2{font-size:clamp(1.7rem,1.1rem + 2.4vw,2.7rem);margin:8px 0 clamp(
 .prose blockquote{border-left:4px solid var(--accent);padding:4px 0 4px 18px;color:var(--muted)}
 .post-card .thumb.has-img{padding:0;background:var(--surface);overflow:hidden}
 .post-card .thumb.has-img img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/9}
-.post-card.featured .thumb.has-img img{aspect-ratio:auto}
 .prose img,.cover img{max-width:100%;height:auto;border-radius:12px;display:block}
 .prose figure,.cover{margin:1.6em 0}
 .prose figcaption{margin-top:8px;font-size:.88rem;color:var(--muted);text-align:center}

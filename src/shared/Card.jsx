@@ -21,9 +21,9 @@ export function hue(cat) {
   return h;
 }
 
-export function Card({ p, featured }) {
+export function Card({ p }) {
   return (
-    <article className={'post-card' + (featured ? ' featured' : '')}>
+    <article className="post-card">
       {p.image
         ? <div className="thumb has-img" aria-hidden="true"><img src={p.image} alt="" loading="lazy" decoding="async" /></div>
         : <div className="thumb" aria-hidden="true" style={{ '--h': hue(p.category) }}>{p.kind === 'tool' ? <ToolIcon slug={p.slug} /> : <span>{p.category}</span>}</div>}

@@ -4,7 +4,7 @@ date: 2026-12-28
 category: Articles
 summary: "How I built a site for exam practice and story-based language lessons with React and Firebase."
 image: "/images/posts/learn-home.jpg"
-tags: ["Case study", "React", "Firebase", "PMP"]
+tags: ["Case study", "React"]
 draft: false
 ---
 

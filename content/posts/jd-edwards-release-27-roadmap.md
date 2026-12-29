@@ -4,7 +4,7 @@ date: 2026-12-17
 category: Articles
 summary: "Oracle's November 2026 roadmap and the platform changes reported for Release 27, read as an architect: what is changing, what is only planned, and what to check in your landscape now."
 image: "/images/posts/jde-release-27-roadmap.svg"
-tags: ["JDE", "Release 27", "Roadmap", "Architecture"]
+tags: ["JDE", "Release 27"]
 draft: false
 ---
 

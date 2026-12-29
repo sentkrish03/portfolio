@@ -89,7 +89,7 @@ export default function Insights({ current = 'insights', category, eyebrow = 'In
 
         {view.length ? (
           <div className="post-grid">
-            {view.map((p, i) => <Card key={p.id} p={p} featured={page === 1 && !type && !filtered && shown.length > 2 && i === 0} />)}
+            {view.map((p) => <Card key={p.id} p={p} />)}
           </div>
         ) : (
           <p className="empty">{filtered ? 'No insights match. Try a different word or hashtag.' : type ? 'Nothing in ' + type + ' yet. Check back soon.' : 'Nothing here yet. New insights are coming soon.'}</p>
