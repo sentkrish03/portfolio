@@ -588,3 +588,4 @@ body::after{background:radial-gradient(circle,rgb(20 90 55 / .30),transparent 68
   .crumbs li:last-child{flex:0 1 auto;min-width:0}
   .crumbs [aria-current="page"]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+.tool-foot .btn.primary{margin-left:auto}
