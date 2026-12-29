@@ -32,8 +32,7 @@ export const openConsent = () => window.dispatchEvent(new Event(OPEN));
 
 export default function Consent() {
   const off = !GA_ID || location.pathname.startsWith('/admin');
-  // No banner on arrival: it opens only from "Cookie choices", and nothing is loaded without a yes there.
-  const [show, setShow] = useState(false);
+  const [show, setShow] = useState(() => !off && !read());
   useEffect(() => {
     if (off) return undefined;
     if (read() === 'yes') load(); else clearCookies();
