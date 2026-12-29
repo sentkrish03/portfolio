@@ -40,5 +40,3 @@ The language courses avoid drills for their own sake. In Tamil, you help run a c
 - Suitable for all ages, with a simple, uncluttered layout.
 - Works on phones and computers, in light or dark.
 - Free to use.
-
-PMI, PMP, CAPM and PMI-ACP are marks of the Project Management Institute. Claude is a mark of Anthropic. These courses are independent and not affiliated with or endorsed by either.
