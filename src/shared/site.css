@@ -589,3 +589,12 @@ body::after{background:radial-gradient(circle,rgb(20 90 55 / .30),transparent 68
   .crumbs [aria-current="page"]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 .tool-foot .btn.primary{margin-left:auto}
+
+/* The theme switch spreads from its button, as on learn.sentkrish.com. */
+html[data-theming=spread]::view-transition-old(root),html[data-theming=spread]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html[data-theming=fade],html[data-theming=fade] *{transition:background-color .4s,color .4s,border-color .4s,fill .4s,stroke .4s!important}
+.theme-toggle svg{animation:theme-turn .3s ease-out}
+@keyframes theme-turn{from{rotate:-90deg;scale:.4;opacity:0}}
+.toast{position:fixed;z-index:80;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));max-width:min(92vw,420px);width:max-content;padding:12px 20px;border-radius:99px;background:#10231a;color:#f3eadb;border:1px solid rgb(255 255 255 / .18);box-shadow:0 14px 34px -14px rgb(0 0 0 / .55);font:600 .95rem/1.35 system-ui,sans-serif;text-align:center;pointer-events:none;opacity:0;visibility:hidden;translate:-50% 14px;transition:opacity .25s,translate .25s,visibility 0s .25s}
+.toast.show{opacity:1;visibility:visible;translate:-50% 0;transition:opacity .25s,translate .25s ease-out}
+@media (prefers-reduced-motion:reduce){.theme-toggle svg{animation:none}.toast,.toast.show{transition:none}}

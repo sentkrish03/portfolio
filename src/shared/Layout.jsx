@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import './site.css';
 import { items } from 'virtual:site-content';
 import Consent, { openConsent } from './Consent.jsx';
+import { switchTheme } from './theme.js';
 
 // Only kinds of insight that have something in them are offered; with just one there is no submenu.
 const KINDS = ['News', 'Articles', 'Resources'].filter((k) => items.some((p) => p.kind === 'post' && p.category === k));
@@ -32,14 +33,16 @@ function ThemeToggle() {
   }, []);
   const toggle = () => {
     const next = dark ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
-    setDark(!dark);
+    switchTheme(() => {
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
+      setDark(!dark);
+    });
   };
   return (
     <button className="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed={dark}
       title={dark ? 'Dark mode on (click for light)' : 'Light mode on (click for dark)'} onClick={toggle}>
-      {dark ? MOON : SUN}
+      <span key={dark ? 'dark' : 'light'} style={{ display: 'contents' }}>{dark ? MOON : SUN}</span>
     </button>
   );
 }
