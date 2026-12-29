@@ -331,7 +331,6 @@ export default function App() {
         </div>
         {view === 'map' ? <MapView onOpenGuide={openGuide} /> : view === 'guide' ? <Guide focus={focus} onFocus={setFocus} /> : view === 'matrix' ? <Matrix /> : view === 'big' ? <Big /> : view === 'layers' ? <Layers /> : view === 'flow' ? <Mvc /> : <Servers />}
       </div>
-      <p className="note">It follows the structure of Oracle's public System Overview Guide, described in my own words. A general overview to orient yourself, not a substitute for the documentation for your release.</p>
     </ToolPage>
   );
 }
