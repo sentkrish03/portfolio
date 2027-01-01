@@ -1,4 +1,5 @@
 import './style.css';
+import './chrome.js';
 import { zipSync } from 'fflate';
 import { h } from './dom.js';
 import { tools } from './tools.js';
@@ -25,7 +26,8 @@ function home() {
   };
   draw();
   return [
-    h('div', { className: 'hero' },
+    h('div', { className: 'page-head' },
+      h('div', { className: 'eyebrow' }, 'Tools · PDF'),
       h('h1', {}, 'PDF tools that never upload your files'),
       h('p', {}, 'Everything runs on this device with WebAssembly. The app is locked from contacting other servers.'),
       h('input', { type: 'search', placeholder: 'Find a tool', 'aria-label': 'Find a tool', oninput: (e) => draw(e.target.value) }),
@@ -205,7 +207,7 @@ function render() {
   urls.forEach(URL.revokeObjectURL);
   urls = [];
   const tool = tools.find((t) => t.id === location.hash.slice(1));
-  document.title = tool ? `${tool.name} · Inkfold` : 'Inkfold · private PDF tools';
+  document.title = tool ? `${tool.name} · PDF Tools` : 'PDF Tools · Senthilkumar Krishnan';
   app.replaceChildren(...(tool ? toolPage(tool) : home()));
   scrollTo(0, 0);
 }
@@ -221,8 +223,6 @@ if (repo) Object.assign(document.getElementById('repo'), { href: repo, hidden: f
 /* ---------- offline ---------- */
 
 const BASE = import.meta.env.BASE_URL;
-const siteUrl = import.meta.env.VITE_HOME_URL;
-if (siteUrl) Object.assign(document.getElementById('home'), { href: siteUrl, hidden: false });
 
 const offline = document.getElementById('offline');
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
