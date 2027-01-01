@@ -39,9 +39,13 @@ export async function run(op, files, options, extra) {
 /* ---------- LibreOffice ---------- */
 
 // LibreOffice in WebAssembly now and then stalls, during startup or conversion, without reporting an error.
-// A watchdog restarts it when it has been silent too long. The second attempt allows for big documents.
-const QUIET_LIMITS = [60_000, 240_000];
+// A watchdog restarts it when it has been silent too long. Later attempts allow for big documents and slow machines.
+const QUIET_LIMITS = [60_000, 120_000, 240_000];
+// Startup is where it freezes most often, and a healthy one gets through in seconds, so give up on it sooner.
+const START_LIMITS = [20_000, 45_000, 240_000];
 const DOWNLOAD_LIMIT = 900_000; // the first visit fetches about 250 MB
+// Compiling reports nothing until it is done, and takes minutes on a busy machine or a slow connection.
+const COMPILE_LIMIT = 600_000;
 
 let office; // { converter, ready }
 let onOfficeProgress = () => {};
@@ -72,7 +76,7 @@ function stopOffice() {
 }
 
 // Resolves with the conversion result, or undefined if LibreOffice went quiet.
-async function attemptConversion(file, progress, quietLimit) {
+async function attemptConversion(file, progress, quietLimit, startLimit) {
   let timer;
   let giveUp;
   const stalled = new Promise((resolve) => (giveUp = resolve));
@@ -82,7 +86,7 @@ async function attemptConversion(file, progress, quietLimit) {
   };
   onOfficeProgress = (p) => {
     // Until LibreOffice reports that it is setting up (50%), it is still downloading.
-    watch(p.phase === 'loading' ? DOWNLOAD_LIMIT : quietLimit);
+    watch(p.phase === 'loading' ? DOWNLOAD_LIMIT : p.message.startsWith('Compiling') ? COMPILE_LIMIT : p.message.startsWith('Initializing') ? startLimit : quietLimit);
     progress(`LibreOffice: ${p.message} (${Math.round(p.percent)}%)`);
   };
   const work = (async () => {
@@ -102,7 +106,7 @@ async function attemptConversion(file, progress, quietLimit) {
 async function convertWithRetry(file, progress) {
   for (const [attempt, limit] of QUIET_LIMITS.entries()) {
     progress(attempt ? `LibreOffice stalled. Restarting it for ${file.name}` : 'Starting LibreOffice (the first time takes a while)');
-    const result = await attemptConversion(file, progress, limit);
+    const result = await attemptConversion(file, progress, limit, START_LIMITS[attempt]);
     if (result) return result;
     console.warn(`LibreOffice stalled on attempt ${attempt + 1}`);
     stopOffice();
