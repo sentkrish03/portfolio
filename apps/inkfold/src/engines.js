@@ -67,7 +67,8 @@ function startOffice() {
 function stopOffice() {
   const old = office;
   office = null;
-  old?.converter?.destroy().catch(() => {});
+  // Not destroy(): it waits for the worker to reply first, which a stalled one never does. Its threads end with it.
+  old?.converter?.worker?.terminate();
 }
 
 // Resolves with the conversion result, or undefined if LibreOffice went quiet.
