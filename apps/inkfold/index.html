@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inkfold · private PDF tools</title>
+    <meta name="description" content="Merge, split, compress, convert, sign and redact PDFs in your browser. Files are never uploaded." />
+    <link rel="icon" href="%BASE_URL%icon.svg" />
+    <link rel="manifest" href="%BASE_URL%app.webmanifest" />
+  </head>
+  <body>
+    <header>
+      <a href="#" class="logo"><img src="%BASE_URL%icon.svg" alt="" width="28" height="28" /> Inkfold</a>
+      <a id="home" class="badge" hidden>← sentkrish.com</a>
+      <span class="badge">On-device only</span>
+      <button id="offline" hidden>Save for offline use</button>
+    </header>
+    <main id="app"></main>
+    <footer>
+      Inkfold is free software under the GNU AGPL, version 3 or later, with no warranty.
+      <nav>
+        <a href="%BASE_URL%legal/source.zip" download="inkfold-source.zip">Source code</a>
+        <a href="%BASE_URL%legal/LICENSE.txt" target="_blank">Licence</a>
+        <a href="%BASE_URL%legal/notices.txt" target="_blank">Third-party notices</a>
+        <a href="%BASE_URL%legal/licenses.txt" target="_blank">Library licences</a>
+        <a id="repo" target="_blank" rel="noopener" hidden>Repository</a>
+      </nav>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

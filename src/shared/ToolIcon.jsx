@@ -10,6 +10,7 @@ const PATHS = {
   'cron-schedule-helper': 'M12 3a9 9 0 1 0 .01 0M12 7v5l3.500 2',
   'orchestrator-json-tester': 'M8 4c-3 0-1 7-4 8 3 1 1 8 4 8M16 4c3 0 1 7 4 8-3 1-1 8-4 8M9 12l2 2 4-4',
   'jde-naming-helper': 'M3 12V4h8l10 10-8 8zM7.500 8.500h.01',
+  'pdf-tools': 'M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4',
   'julian-converter': 'M4 6h16v15H4zM4 11h16M8 3v5M16 3v5M9 16h6',
 };
 const WRENCH = 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z';

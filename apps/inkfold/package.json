@@ -1,0 +1,36 @@
+{
+  "name": "inkfold",
+  "version": "1.0.0",
+  "description": "On-device PDF tools in WebAssembly",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/ops.test.mjs",
+    "vendor": "node scripts/vendor.mjs",
+    "dev": "node scripts/legal.mjs && vite",
+    "build": "node scripts/vendor.mjs && node scripts/legal.mjs && vite build && node scripts/app-manifest.mjs",
+    "start": "node server.mjs",
+    "postinstall": "node scripts/vendor.mjs",
+    "models": "node scripts/fetch-models.mjs",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "dependencies": {
+    "@bentopdf/gs-wasm": "^0.1.1",
+    "@huggingface/transformers": "^4.4.0",
+    "@matbee/libreoffice-converter": "^2.7.2",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "docx": "^9.22.0",
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.4",
+    "mupdf": "^1.28.6",
+    "pptxgenjs": "^4.0.1",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "private": "true"
+}

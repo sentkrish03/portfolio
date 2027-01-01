@@ -10,6 +10,10 @@ something is pushed to `master`.
 | Tool | `tools/<name>/` (own `index.html`, `main.jsx`, `meta.json`) | Copy `tools/julian-converter/`, change `meta.json` and the code. It appears on the home page, Tools page and search automatically. |
 | Pages | `index.html`, `tools/`, `reading/`, `about/`, `admin/` | Each has its own entry in `src/apps/`. |
 
+`apps/inkfold/` is the exception: PDF Tools has its own build and dependencies, is licensed under the AGPL
+(`apps/inkfold/LICENSE`), and the deploy workflow copies it to `/tools/pdf-tools/`. Its card comes from
+`tools/pdf-tools/meta.json`.
+
 Shared pieces (header, theme, layout, styles, markdown) are in `src/shared/`.
 `plugins/content.js` finds the posts and tools at build time and writes a static page for each post at `/insights/<name>/`.
 

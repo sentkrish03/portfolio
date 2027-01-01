@@ -25,6 +25,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # PDF Tools is a self-contained app (AGPL, see apps/inkfold) served from /tools/pdf-tools/.
+      - name: Build PDF Tools
+        working-directory: apps/inkfold
+        env:
+          BASE_PATH: /tools/pdf-tools/
+          VITE_HOME_URL: /tools/
+          VITE_SOURCE_URL: https://github.com/sentkrish03/portfolio/tree/master/apps/inkfold
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          npm run build
+          cp -R dist ../../dist/tools/pdf-tools
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

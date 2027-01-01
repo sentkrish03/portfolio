@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/engines/
+public/models/
+public/legal/
+.env*
+.DS_Store
